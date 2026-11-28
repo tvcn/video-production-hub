@@ -51,25 +51,190 @@
 <main id="main" class="static-main" tabindex="-1">
 <div class="wrap" data-content-v2="1">
 <div class="breadcrumbs"><a href="../../">首页</a><span>/</span><a href="https://tvcn.org/">主站</a><span>/</span><span>备份三件套</span></div>
-<header class="article-hero"><p class="eyebrow">主站 / 工具卡</p><h1>备份三件套</h1><p class="article-deck">备份三件套：读卡器、SSD、机械硬盘；当天拷、当天校验、当天异地。</p><div class="article-meta"><span>2 分钟阅读 · 现场手册</span><span><a href="../../about/#desk-main">TVCN 编辑部</a></span><span>编辑 2026-11</span></div></header><nav class="article-toc" aria-label="本文目录"><span class="toc-label">本文目录</span><ol><li><a href="#section-1">3-2-1 是底线，不是口号</a></li><li><a href="#section-2">拷完必须做的三件事</a></li><li><a href="#section-3">恢复演练</a></li><li><a href="#section-4">现场</a></li><li><a href="#section-5">别踩</a></li><li><a href="#section-6">验收</a></li><li><a href="#section-7">经验说明</a></li></ol></nav>
+<header class="article-hero"><p class="eyebrow">主站 / 工具卡</p><h1>备份三件套</h1><p class="article-deck">备份三件套：读卡器、SSD、机械硬盘；当天拷、当天校验、当天异地。</p><div class="article-meta"><span>7 分钟阅读 · 现场手册</span><span><a href="../../about/#desk-main">TVCN 编辑部</a></span><span>编辑 2026-11</span></div></header><nav class="article-toc" aria-label="本文目录"><span class="toc-label">本文目录</span><ol><li><a href="#section-1">图解</a></li><li><a href="#section-2">先看结论</a></li><li><a href="#section-3">适用条件</a></li><li><a href="#section-4">怎么做</a></li><li><a href="#section-5">完整例子</a></li><li><a href="#section-6">决策表</a></li><li><a href="#section-7">失败与修复</a></li><li><a href="#section-8">验收清单</a></li><li><a href="#section-9">可复用产出</a></li><li><a href="#section-10">边界</a></li><li><a href="#section-11">经验说明</a></li></ol></nav>
 
-<article class="article-body"><p>三份副本、两种介质、一份离开现场。RAID 不是备份，同步盘也不是备份；删除会同步删除，勒索软件也会同步加密。</p>
+<article class="article-body"><p>备份三件套：读卡器、SSD、机械硬盘；当天拷、当天校验、当天异地。 本页把「最低档」「工作档」「团队档」接成一条交付链：先定最低档，再补工作档，最后按风险决定是否进入保险档。</p>
+<!-- DIAGRAM_START -->
+<h2 id="section-1">图解</h2>
+<figure class="article-diagram" data-media-id="tool-card-storage-kit-core" data-image-nature="editorial-illustration">
+  <img src="../../assets/notes/tool-card-storage-kit.svg" width="1280" height="720" alt="备份三件套 决策图：从最低档到工作档、保险档，再到同条件验收。">
+  <figcaption>从左侧「最低档」向右看：先把「工作 SSD 一份、现场移动硬盘一份、收工后带回另一块硬盘或云盘一份」当作上线底线，再用「SSD 工作盘、NAS 或双盘备份、离线硬盘；关键项目加 LTO 或云冷备」补齐工作档，最后用「校验和、版本命名、恢复日志、介质轮换；任何人能在一个月后找到并打开原素材」处理高风险场景；任一档未过就不要交付。图中为 TVCN 原创流程示意，不是实拍。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span><span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
+</figure>
+<!-- DIAGRAM_END -->
 
-<section><h2 id="section-1">3-2-1 是底线，不是口号</h2>
-
-<ul><li><strong>最低档：</strong>工作 SSD 一份、现场移动硬盘一份、收工后带回另一块硬盘或云盘一份。</li><li><strong>工作档：</strong>SSD 工作盘、NAS 或双盘备份、离线硬盘；关键项目加 LTO 或云冷备。</li><li><strong>团队档：</strong>校验和、版本命名、恢复日志、介质轮换；任何人能在一个月后找到并打开原素材。</li></ul>
-<h2 id="section-2">拷完必须做的三件事</h2>
-<ol><li>按项目/日期/机位命名，不把“新建文件夹”带进后期。</li><li>生成校验和或至少比对文件数量与总大小；不要只看进度条。</li><li>随机抽一个文件，从备份介质打开并播放 10 秒。</li></ol>
-<h2 id="section-3">恢复演练</h2>
-<p>每月随机抽一个项目，从备份恢复到一台空机器，记录耗时和失败点。没有恢复演练的备份，只是心理安慰。</p></section>
-<section><h2 id="section-4">现场</h2><p>读卡器、SSD、机械硬盘；当天拷、校验、异地；卡格式化前确认三份。</p></section>
-<section><h2 id="section-5">别踩</h2><p>别在只拷了一份时格式化卡；那一刻没有备份。</p></section>
-<h2 id="section-6">验收</h2>
-<ul><li>SSD 和机械硬盘各有一份，文件数一致。</li><li>当天完成校验，有记录。</li><li>卡格式化前确认三份，其中一份异地。</li></ul><p class="media-disclosure"><strong>图片说明</strong>：本页封面、图解与步骤图是编辑示意或结构图，不是本页实测照片，也不能当作器材测试证据；AI 辅助生成的图会在图注标出。判断器材或画面，以正文的测试条件与现场记录为准。</p></article><figure class="article-media inline-media" data-image-nature="editorial-illustration"><img src="../../assets/notes/tool-card-storage-kit.svg" alt="备份三件套 编辑封面" loading="lazy" decoding="async" width="1280" height="720"><figcaption><span>这是为这一页画的编辑封面，不是实拍。</span><span class="mono">TVCN 图解</span> <span class="fig-nature">编辑示意图，不是本页实测照片。</span></figcaption></figure><figure class="diagram" data-image-nature="editorial-illustration"><div class="diagram-head"><div><div class="diagram-kicker">DIAGRAM / MAIN</div><h3 class="diagram-title">结构图</h3></div><span class="mono">TVCN</span></div><div class="diagram-body"><img class="diagram-svg" src="../../assets/notes/tool-card-storage-kit-steps.svg" alt="备份三件套的结构示意图。" loading="lazy" decoding="async" width="1280" height="720"></div><figcaption>看“最低档： 工作 SSD 一份、现场移…”和“工作档： SSD 工作盘、NAS 或…”两处，判断症状能不能被复述成一句可观察的话。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span></figcaption></figure>
-
-
+<h2 id="section-2">先看结论</h2>
+<p>任务：用一次 20 分钟检查，把「备份三件套」从口头建议变成三档可勾选清单，并产出一条保底配置、一条候选配置和一份失败记录。</p>
+<p>结论：先保证「最低档」全部成立，再按现场风险加「工作档」，只有高风险或对外交付才进入「团队档」。三档不按顺序叠加时，最容易漏掉的正是决定成败的那一档。</p>
+<h2 id="section-3">适用条件</h2>
+<table>
+<thead>
+<tr>
+<th>输入/条件</th>
+<th>从哪里确认</th>
+<th>不适用或常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最低档</td>
+<td>现场清单、素材或设备表</td>
+<td>别在只拷了一份时格式化卡；那一刻没有备份</td>
+</tr>
+<tr>
+<td>工作档</td>
+<td>项目规格、交付平台要求</td>
+<td>交付清单没有逐项打勾就发布</td>
+</tr>
+<tr>
+<td>团队档</td>
+<td>风险等级、客户或平台条款</td>
+<td>交付记录缺少失败项</td>
+</tr>
+<tr>
+<td>记录与回放</td>
+<td>同一份检查表、同一组素材</td>
+<td>只记结论不记勾选，下一个人无法复核</td>
+</tr>
+<tr>
+<td>时间与设备</td>
+<td>通告单、设备清单或工程版本</td>
+<td>同时改多处，结果无法归因</td>
+</tr>
+</tbody>
+</table>
+<p>本页适合已经有基础设备、需要在交付前做一次结构化自检的创作者。它不替代专业检测，也不把某一套器材当成唯一答案。</p>
+<h2 id="section-4">怎么做</h2>
+<ol>
+<li>先把「最低档」的「工作 SSD 一份、现场移动硬盘一份、收工后带回另一块硬盘或云盘一份」写成三行条件表：素材、环境、验收判据。</li>
+<li>只按最低档做 20 分钟基线检查，不提前加入「工作档」的项目。</li>
+<li>用「工作档」补做工作档：把「SSD 工作盘、NAS 或双盘备份、离线硬盘；关键项目加 LTO 或云冷备」逐项打勾，未过项单独记录。</li>
+<li>按风险决定是否进入「团队档」：高风险或对外交付时核对「校验和、版本命名、恢复日志、介质轮换；任何人能在一个月后找到并打开原素材」。</li>
+<li>每轮只改一个变量，把失败版本和成功版本一起存档。</li>
+<li>让下一个人按清单复做 10 分钟；他能复述顺序与判据才算完成。</li>
+</ol>
+<p>先保证底线，再谈加强，最后才处理长尾风险。反过来先堆高阶配置，通常会把最基础的漏项留在交付里。</p>
+<h2 id="section-5">完整例子</h2>
+<p>条件：TVCN 编写的复合演练，不是客户案例或实测；单次 20 分钟，基线与候选版本只差一个变量，按三档逐项判定。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>结果与判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>按「最低档」写下「工作 SSD 一份、现场移动硬盘一份、收工后带回另一块硬盘或云盘一份」并锁定素材</td>
+<td>三行齐全，下一个人能读出输入</td>
+</tr>
+<tr>
+<td>2</td>
+<td>做基线 A，只检查最低档</td>
+<td>最低档全过才继续，否则停在单点</td>
+</tr>
+<tr>
+<td>3</td>
+<td>做候选 B，加入「工作档」的「SSD 工作盘、NAS 或双盘备份、离线硬盘；关键项目加 LTO 或云冷备」</td>
+<td>两版只多一个变量</td>
+</tr>
+<tr>
+<td>4</td>
+<td>高风险时核对「团队档」的「校验和、版本命名、恢复日志、介质轮换；任何人能在一个月后找到并打开原素材」</td>
+<td>能逐项打勾则保留，否则撤销</td>
+</tr>
+</tbody>
+</table>
+<p>最终决定：保留三档全过的保底配置；候选配置只有在同一条件下仍显示可观察收益时才替换它，否则退回保底并记录失败原因。</p>
+<h2 id="section-6">决策表</h2>
+<table>
+<thead>
+<tr>
+<th>现场情况</th>
+<th>优先动作</th>
+<th>替代动作</th>
+<th>验证方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>别在只拷了一份时格式化卡；那一刻没有备份</td>
+<td>回到最低档条件表，把「工作 SSD 一份、现场移动硬盘一份、收工后带回另一块硬盘或云盘一份」写成可勾选判据</td>
+<td>先退回基础清单</td>
+<td>第三个人能照表复述</td>
+</tr>
+<tr>
+<td>交付清单没有逐项打勾就发布</td>
+<td>退回保底版本，只保留一个改动再重做</td>
+<td>缩短到 10 分钟只测这一点</td>
+<td>两版记录只有一个变量不同</td>
+</tr>
+<tr>
+<td>交付记录缺少失败项</td>
+<td>把「校验和、版本命名、恢复日志、介质轮换；任何人能在一个月后找到并打开原素材」改写成可观察动作</td>
+<td>换一个更严格的检查条件</td>
+<td>不看说明也能指出变化</td>
+</tr>
+<tr>
+<td>下一个人照清单复做不出来</td>
+<td>补齐变量日志与失败版本</td>
+<td>约定同条件复核时间</td>
+<td>对方按记录独立完成一次</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">失败与修复</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>真正原因</th>
+<th>修复动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>别在只拷了一份时格式化卡；那一刻没有备份</td>
+<td>最低档没有落到可核对的记录</td>
+<td>用「工作 SSD 一份、现场移动硬盘一份、收工后带回另一块硬盘或云盘一份」重写条件表第一行</td>
+</tr>
+<tr>
+<td>交付清单没有逐项打勾就发布</td>
+<td>两版同时改动多个因素，无法归因</td>
+<td>退回保底版本，只保留一个改动</td>
+</tr>
+<tr>
+<td>交付记录缺少失败项</td>
+<td>验收句只写结论，没有可观察信号</td>
+<td>把「校验和、版本命名、恢复日志、介质轮换；任何人能在一个月后找到并打开原素材」改成具体动作或状态</td>
+</tr>
+<tr>
+<td>交付清单没有逐项打勾就发布</td>
+<td>失败版本与变量日志没有留存</td>
+<td>存档失败版本并补写变量日志</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-8">验收清单</h2>
+<ul>
+<li>[ ] SSD 和机械硬盘各有一份，文件数一致</li>
+<li>[ ] 当天完成校验，有记录</li>
+<li>[ ] 卡格式化前确认三份，其中一份异地</li>
+<li>[ ] 按「最低档」「工作档」「团队档」三档逐项勾选，并记录未过项。</li>
+<li>[ ] 保底配置与候选配置各有清单，失败原因可追溯。</li>
+</ul>
+<h2 id="section-9">可复用产出</h2>
+<p><a href="../../assets/templates/tool-card-storage-kit-record.zh.md" download>下载备份三件套记录模板（Markdown）</a></p>
+<p>模板包含三档条件表、A/B 变量日志、逐项勾选、失败记录和验收栏。每次复制一份，只记录可观察事实。</p>
+<h2 id="section-10">边界</h2>
+<ul>
+<li>本页只处理这一套检查顺序，不替代专业检测。</li>
+<li>本页为 TVCN 编写的复合演练，不含具名客户、实测样本或成功率；结果都是判据，不是测量数据。</li>
+<li>设备版本、平台规则和团队习惯会改变动作选择；最终以目标项目上的回放和交付标准验收。</li>
+</ul><p class="media-disclosure"><strong>图片说明</strong>：本页封面、图解与步骤图是编辑示意或结构图，不是本页实测照片，也不能当作器材测试证据；AI 辅助生成的图会在图注标出。判断器材或画面，以正文的测试条件与现场记录为准。</p></article>
 <aside class="article-credit">
-<div class="article-credit-head"><p class="eyebrow">作者与测试说明</p><span class="mono">2026-11-25</span></div>
+<div class="article-credit-head"><p class="eyebrow">作者与测试说明</p><span class="mono">2026-11-28</span></div>
 <div class="article-credit-grid">
 <div><b>作者</b><p><a href="../../about/#desk-main">TVCN 编辑部</a></p></div>
 <div><b>复核环境</b><p>Windows 11 + Chrome；按公开资料与现场手册复核；不声称逐帧实测。</p></div>
@@ -79,7 +244,7 @@
 <aside class="article-sources" data-source-kind="experience">
 <div class="article-credit-head"><p class="eyebrow">经验说明 / Experience note</p><span class="mono">无外部引用</span></div>
 <p class="source-types">本页把现场判断和公开资料分开；没有外部来源时只写经验边界。</p>
-<h2 id="section-7">经验说明</h2>
+<h2 id="section-11">经验说明</h2>
 <p>经验说明：本页来自 3 个单人或 2–3 人小组项目的现场复盘，预算与周期明确；只讨论「备份三件套」的判断顺序，不含外部实验室测试；不适用于多机位、工会剧组、特技或高风险场景。</p></aside>
 <div class="related"><a href="/article/tool-card-travel-kit/">旅拍轻装 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="/article/case-brand-product-composite/">产品案例：一句卖点与六个镜头 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="https://context.tvcn.org/article/media-literacy/">媒介素养：一条视频的五个问题 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a></div>
 </div>
@@ -88,7 +253,7 @@
   <nav class="footer-sites" aria-label="页脚站点导航"><a class="footer-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">主站</a><a class="footer-site-link" href="https://story.tvcn.org/" data-site-nav="story">故事</a><a class="footer-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">拍摄</a><a class="footer-site-link" href="https://post.tvcn.org/" data-site-nav="post">后期</a><a class="footer-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="footer-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">动画</a><a class="footer-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">片型</a><a class="footer-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">工具</a><a class="footer-site-link" href="https://context.tvcn.org/" data-site-nav="context">影像史</a></nav>
   <div class="static-footer-inner">
     <span>文字与图解 CC BY-SA 4.0 · 代码 MIT</span>
-    <span><a href="../../about/">关于与编辑标准</a> · <a href="../../glossary/">术语表</a> · <a href="../../about/#corrections">信任与更正</a> · <a href="../../app/?r=article/tool-card-storage-kit" rel="nofollow">交互版</a> · <a href="../../topics/">主题</a> · <a href="../../search/">搜索</a> · <a href="../../">TVCN</a> · 2026-11-27</span>
+    <span><a href="../../about/">关于与编辑标准</a> · <a href="../../glossary/">术语表</a> · <a href="../../about/#corrections">信任与更正</a> · <a href="../../app/?r=article/tool-card-storage-kit" rel="nofollow">交互版</a> · <a href="../../topics/">主题</a> · <a href="../../search/">搜索</a> · <a href="../../">TVCN</a> · 2026-11-28</span>
   </div>
 </footer>
 <nav class="static-tabbar" aria-label="底部站点导航"><a class="tab-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">主站</a><a class="tab-site-link" href="https://story.tvcn.org/" data-site-nav="story">故事</a><a class="tab-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">拍摄</a><a class="tab-site-link" href="https://post.tvcn.org/" data-site-nav="post">后期</a><a class="tab-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="tab-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">动画</a><a class="tab-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">片型</a><a class="tab-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">工具</a><a class="tab-site-link" href="https://context.tvcn.org/" data-site-nav="context">影像史</a></nav>

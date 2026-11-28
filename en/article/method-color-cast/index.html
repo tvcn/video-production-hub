@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f1eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d100f" media="(prefers-color-scheme: dark)">
 <title>The Color Is Off · TVCN</title>
-<meta name="description" content="Fix white balance and mixed light before color wheels; grading a bad source gets dirtier.">
+<meta name="description" content="Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.">
 
 <meta name="author" content="TVCN Editorial">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="TVCN">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Color Is Off · TVCN">
-<meta property="og:description" content="Fix white balance and mixed light before color wheels; grading a bad source gets dirtier.">
+<meta property="og:description" content="Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.">
 <meta property="og:url" content="https://tvcn.org/en/article/method-color-cast/">
 <meta property="og:image" content="https://tvcn.org/assets/og-cover.png">
 <meta property="og:image:alt" content="The Color Is Off">
@@ -28,10 +28,10 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Color Is Off · TVCN">
-<meta name="twitter:description" content="Fix white balance and mixed light before color wheels; grading a bad source gets dirtier.">
+<meta name="twitter:description" content="Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.">
 <meta name="twitter:image" content="https://tvcn.org/assets/og-cover.png">
 <meta name="twitter:image:alt" content="The Color Is Off">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"The Color Is Off","description":"Fix white balance and mixed light before color wheels; grading a bad source gets dirtier.","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"en","url":"https://tvcn.org/en/article/method-color-cast/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"The Color Is Off","author":{"@type":"Organization","name":"TVCN Editorial","url":"https://tvcn.org/en/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/en/article/method-color-cast/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/en/"},{"@type":"ListItem","position":2,"name":"The Color Is Off","item":"https://tvcn.org/en/article/method-color-cast/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"The Color Is Off","description":"Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"en","url":"https://tvcn.org/en/article/method-color-cast/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"The Color Is Off","author":{"@type":"Organization","name":"TVCN Editorial","url":"https://tvcn.org/en/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/en/article/method-color-cast/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/en/"},{"@type":"ListItem","position":2,"name":"The Color Is Off","item":"https://tvcn.org/en/article/method-color-cast/"}]}]}</script>
 <link rel="stylesheet" href="../../../assets/article.css?v=20261127">
 <script>try{var t=localStorage.getItem('tvcn.theme')||'auto';var d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='auto'?(d?'dark':'light'):t;document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){}</script>
 </head>
@@ -51,37 +51,277 @@
 <main id="main" class="static-main" tabindex="-1">
 <div class="wrap" data-content-v2="1">
 <div class="breadcrumbs"><a href="../../../en/">Home</a><span>/</span><a href="https://tvcn.org/">Main</a><span>/</span><span>The Color Is Off</span></div>
-<header class="article-hero"><p class="eyebrow">Main / Method card</p><h1>The Color Is Off</h1><p class="article-deck">Fix white balance and mixed light before color wheels; grading a bad source gets dirtier.</p><div class="article-meta"><span>4 min read · Field note</span><span><a href="../../../en/about/#desk-main">TVCN Editorial</a></span><span>Edited 2026-11</span></div></header><nav class="article-toc" aria-label="On this page"><span class="toc-label">On this page</span><ol><li><a href="#section-1">Find where the cast comes from</a></li><li><a href="#section-3">When not to hide it with a LUT</a></li><li><a href="#section-4">On set</a></li><li><a href="#section-5">Do this</a></li><li><a href="#section-6">Avoid</a></li><li><a href="#section-6">Boundary</a></li><li><a href="#section-7">Alternative</a></li><li><a href="#section-8">60-second test</a></li><li><a href="#section-9">Check</a></li><li><a href="#section-10">Experience note</a></li></ol></nav>
+<header class="article-hero"><p class="eyebrow">Main / Method card</p><h1>The Color Is Off</h1><p class="article-deck">Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.</p><div class="article-meta"><span>9 min read · Field note</span><span><a href="../../../en/about/#desk-main">TVCN Editorial</a></span><span>Edited 2026-11</span></div></header><nav class="article-toc" aria-label="On this page"><span class="toc-label">On this page</span><ol><li><a href="#section-1">Diagram</a></li><li><a href="#section-2">Start with the answer</a></li><li><a href="#section-3">When to use it</a></li><li><a href="#section-4">How to do it: eight steps</a></li><li><a href="#section-5">Worked example: two adjacent indoor shots</a></li><li><a href="#section-6">Decision table</a></li><li><a href="#section-7">Failures and fixes</a></li><li><a href="#section-8">Acceptance checklist</a></li><li><a href="#section-9">Reusable output</a></li><li><a href="#section-10">Limits</a></li><li><a href="#section-11">Experience note</a></li></ol></nav>
 
-<article class="article-body"><p>Have a person hold a gray card at the subject position, shoot one frame; move the card to the background, shoot another. Use the same white balance. If the card differs, fix the light before grading.</p>
+<article class="article-body"><p class="media-disclosure"><strong>Original fictional teaching setup:</strong> the scenes and values below explain an investigation order. They are not real-client footage, equipment tests or audience colour research.</p>
 
-<section><h2 id="section-1">Find where the cast comes from</h2>
-<ul><li><strong>White balance:</strong> white paper is not white in the same scene. Shoot a gray card, then match camera and lights.</li><li><strong>Mixed light:</strong> window light is blue, practicals are yellow, and the face is half cool and half warm. Choose the dominant side, then gel or flag the other.</li><li><strong>Log/monitoring:</strong> the monitor LUT and output LUT differ; it looks right on set and green on export. Use one color pipeline; do not switch LUTs between monitoring and output.</li></ul>
-<h2 id="section-3">When not to hide it with a LUT</h2>
-<p>If the cast comes from the source or white balance, a LUT only makes skin dirtier. Match the capture side first, then add style in post. Do not call bad skin “cinematic.”</p></section>
-<section><h2 id="section-4">On set</h2><p>Check white balance and mixed light first. Neutralize with a grey card, then grade.</p></section>
-<section><h2 id="section-5">Do this</h2><p>A color cast starts with white balance and mixed light, not the color wheels. Fix the source or every correction gets dirtier.</p><ol><li>Shoot a gray card or white paper under each light position to confirm white balance.</li><li>Turn off or unify mixed sources; gel windows with CTO or CTB so warm and cool stop fighting.</li><li>Balance to the gray card first, then grade; correct the cast, do not invent a style.</li></ol></section>
-<section><h2 id="section-6">Avoid</h2><p>Do not grade over mixed light; the face will go green in one patch and yellow in another.</p></section>
-<section><h2 id="section-6">Boundary</h2><p>This page only covers “The Color Is Off”; it does not replace Continuity Broke, The Crew Is Fighting, 16mm: Cinema Left the Theater. When the problem belongs to one of those pages, use that page instead of adding more parameters here.</p></section>
-<section><h2 id="section-7">Alternative</h2><p>If “A gray card or white paper was shot under every light position” is not the main problem, start with “Mixed sources are unified or turned off; warm and cool no longer fight”; only upgrade after both hold.</p></section>
-<section><h2 id="section-8">60-second test</h2><p>Run one 60-second test against check 1: A gray card or white paper was shot under every light position. If check 2 (Mixed sources are unified or turned off; warm and cool no longer fight) does not change, do not add gear or budget.</p></section>
-<h2 id="section-9">Check</h2>
-<ul><li>A gray card or white paper was shot under every light position.</li><li>Mixed sources are unified or turned off; warm and cool no longer fight.</li><li>Post balances to the card and skin is not green in one patch and yellow in another.</li></ul><p class="media-disclosure"><strong>Image note.</strong> Covers, diagrams and step images on this page are editorial illustrations or structure diagrams, not photographs of a test performed here; they are not evidence of measured gear performance. Where an image is AI-assisted, the caption says so. Read the test conditions in the text before treating an image as proof.</p></article><figure class="article-media inline-media" data-image-nature="editorial-illustration"><img src="../../../assets/notes/method-color-cast.svg" alt="Editorial cover for The Color Is Off" loading="lazy" decoding="async" width="1280" height="720"><figcaption><span>Editorial cover illustration for this page, not a set photo.</span><span class="mono">TVCN 图解</span> <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span></figcaption></figure><figure class="diagram" data-image-nature="editorial-illustration"><div class="diagram-head"><div><div class="diagram-kicker">DIAGRAM / MAIN</div><h3 class="diagram-title">Structure</h3></div><span class="mono">TVCN</span></div><div class="diagram-body"><img class="diagram-svg" src="../../../assets/notes/method-color-cast-steps.svg" alt="Structure diagram for The Color Is Off." loading="lazy" decoding="async" width="1280" height="720"></div><figcaption>Watch “Shoot a gray card or white paper under” and “Turn off or unify mixed sources; gel windows”; judge whether the symptom can be restated as one observable sentence. <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span></figcaption></figure>
+<!-- DIAGRAM_START -->
+<h2 id="section-1">Diagram</h2>
+<figure class="article-diagram" data-media-id="method-color-cast-core" data-image-nature="editorial-illustration">
+  <img src="../../../assets/notes/method-color-cast-en.svg" width="1280" height="720" alt="Find the source before grading: Check white balance, light, grey card, monitoring and adjacent shots in order; Return to the layer that caused the cast; match only after fixing the fault.">
+  <figcaption>Read the three cards as one path, then check the gates and the closing acceptance line. If any gate fails, repair that stage before moving on. This is an original TVCN teaching diagram, not footage or product testing. <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span><span class="media-credit">Original TVCN diagram · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
+</figure>
+<!-- DIAGRAM_END -->
 
-
+<h2 id="section-2">Start with the answer</h2>
+<p>Investigate white balance, light sources and the monitoring chain before reaching for a LUT. Use a gray card at capture to establish a neutral reference, and switch off or unify conflicting sources. In post, confirm that Log, gamut and LUT are not mismatched, then compare skin, white level, black level and light direction with adjacent shots. A LUT is for a defined monitoring or creative transform; it cannot repair bad white balance or mixed light.</p>
+<h2 id="section-3">When to use it</h2>
+<table>
+<thead>
+<tr>
+<th>Input or condition</th>
+<th>Where to confirm it</th>
+<th>Common mistake or limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>White balance and capture mode can be changed</td>
+<td>Camera menu and project settings</td>
+<td>Changing parameters casually on mixed Log footage</td>
+</tr>
+<tr>
+<td>Sources in the scene are controllable</td>
+<td>Lighting plan and switches</td>
+<td>Switching key, fill and window light together</td>
+</tr>
+<tr>
+<td>Gray card shares the subject's actual light</td>
+<td>Card position and capture record</td>
+<td>Measuring in shadow for a subject in sunlight</td>
+</tr>
+<tr>
+<td>Log, gamut and monitoring LUT are known</td>
+<td>Camera, edit and monitoring settings</td>
+<td>Applying a Rec.709 LUT and comparing directly with Log</td>
+</tr>
+<tr>
+<td>Display state can be repeated</td>
+<td>Calibration date, brightness and ambient light</td>
+<td>Using one phone to judge every screen</td>
+</tr>
+<tr>
+<td>Adjacent shots share a person or scene</td>
+<td>Edit order and continuity notes</td>
+<td>Calling one attractive shot a matched sequence</td>
+</tr>
+<tr>
+<td>Delivery colour specification is clear</td>
+<td>Client brief and platform file requirements</td>
+<td>Treating a creative LUT as a technical conversion</td>
+</tr>
+</tbody>
+</table>
+<p>Use it for projects that can be reshot, traced to source media and monitored through a defined chain. When conflicting sources cannot be controlled, record the difference and choose stable framing, a consistent time of day or a live reference rather than guessing with colour wheels.</p>
+<h2 id="section-4">How to do it: eight steps</h2>
+<ol>
+<li><strong>Define the scope.</strong> Check whether the cast affects one shot, one setup or the whole scene; rule out preview software, browser or player colour management.</li>
+<li><strong>Lock capture mode.</strong> Record camera, Log, gamut, white balance and exposure. Avoid changing mode within the same scene.</li>
+<li><strong>Shoot a subject gray card.</strong> Put the card at the subject position under the same light and orientation; include a frame with card and subject without glare or obstruction.</li>
+<li><strong>Unify white balance.</strong> Set balance for the subject light. If warm and cool must remain separate, define the key and background plan instead of chasing every card reading.</li>
+<li><strong>Control conflicting sources.</strong> Switch off unneeded practicals, screens or window light. If mixed light remains, use gel, distance or flagging and record the choice.</li>
+<li><strong>Check the monitoring LUT.</strong> Confirm input Log, LUT purpose, output space and display. Name technical and creative LUTs separately; do not bake the monitoring LUT into originals.</li>
+<li><strong>Match card and shots.</strong> Apply the same technical transform, establish neutrality with the card, then compare adjacent shots for skin, white level, black level, saturation and light direction. Start global, then local.</li>
+<li><strong>Check the export.</strong> Play the target-space file under at least two consistent playback conditions and inspect adjacent cuts. A scope alone cannot prove shot matching.</li>
+</ol>
+<p>Make capture and monitoring speak the same colour language before comparing pictures; otherwise a display difference is mistaken for a capture cast.</p>
+<h2 id="section-5">Worked example: two adjacent indoor shots</h2>
+<p>Conditions: an original fictional interview with “Mr Zhou” in a gray sweater. A soft key comes from the left, a practical lamp is warm on the right and window light is cool. Shot A turns the lamp off; shot B keeps it on. Camera and Log stay the same, with the gray card at face height. All settings are teaching values.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action and comparison</th>
+<th>Result</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Confirm the cast affects only B's right side</td>
+<td>A looks stable; B's right cheek is yellow</td>
+<td>Narrow to mixed light</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shoot a card at the subject position in A and B</td>
+<td>No specular reflection on either card</td>
+<td>Establish two references</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Set A's white balance to 4300K</td>
+<td>Card is neutral; skin is stable</td>
+<td>Use as scene baseline</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Keep B's white balance unchanged</td>
+<td>Card stays neutral; right cheek is warmer</td>
+<td>Do not hide the lamp with balance</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Turn off B's lamp and restore left key</td>
+<td>B's right cheek approaches A</td>
+<td>Use the new B shot</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Check Log and monitoring LUT</td>
+<td>Technical monitoring matches; creative LUT bypassed</td>
+<td>Rule out chain mismatch</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Play A and B across the edit</td>
+<td>Gray sweater and nose-side shadow are continuous</td>
+<td>Adjacent shots pass</td>
+</tr>
+</tbody>
+</table>
+<p>Reshoot B and keep A's white balance. If the lamp must remain, build a stable creative version around it and accept the temperature difference rather than forcing both shots to be identical.</p>
+<h2 id="section-6">Decision table</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>First action</th>
+<th>Alternative</th>
+<th>How to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every shot has the same cast</td>
+<td>Check monitoring and preview management</td>
+<td>Review on a calibrated display</td>
+<td>Compare original, monitor and export</td>
+</tr>
+<tr>
+<td>Setups from one camera differ</td>
+<td>Check white balance and mixed light</td>
+<td>Shoot a card and reshoot</td>
+<td>Card and subject share light</td>
+</tr>
+<tr>
+<td>Only half the face is yellow</td>
+<td>Control the conflicting source</td>
+<td>Keep mixed light as a stable design</td>
+<td>Inspect the nose-side divide</td>
+</tr>
+<tr>
+<td>Card is neutral but skin looks wrong</td>
+<td>Check light, exposure and transforms</td>
+<td>Use a skin reference as an aid</td>
+<td>View card and person together</td>
+</tr>
+<tr>
+<td>Set looks right but export is green</td>
+<td>Check input Log and LUT order</td>
+<td>Reconfigure output space</td>
+<td>Compare source, monitor and export</td>
+</tr>
+<tr>
+<td>One shot works but cuts jump</td>
+<td>Match adjacent shots</td>
+<td>Move the cut or unify the reshoot</td>
+<td>Play continuously across the edit</td>
+</tr>
+<tr>
+<td>A LUT hides it but skin is muddy</td>
+<td>Return to capture</td>
+<td>Drop the style or change the shot</td>
+<td>Bypass the LUT and inspect source</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">Failures and fixes</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Actual cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A LUT makes the image more cyan</td>
+<td>Input Log and LUT do not match</td>
+<td>Confirm technical space; bypass creative LUT</td>
+</tr>
+<tr>
+<td>Correct white-balance value still casts</td>
+<td>Mixed light or different monitoring</td>
+<td>Fix sources and inspect the display chain</td>
+</tr>
+<tr>
+<td>Card was measured but the person is yellow</td>
+<td>Card was outside subject light or orientation</td>
+<td>Move it to the subject plane and reshoot</td>
+</tr>
+<tr>
+<td>White paper creates unstable results</td>
+<td>Paper is not a stable neutral reference and exposure changes</td>
+<td>Use a gray card; fix light and exposure</td>
+</tr>
+<tr>
+<td>One side of the face is cool, the other warm</td>
+<td>Window light conflicts with a practical</td>
+<td>Control window and lamp; gel or reframe</td>
+</tr>
+<tr>
+<td>Skin changes from shot to shot</td>
+<td>Light, white balance and exposure each changed</td>
+<td>Fix a baseline and match shot by shot</td>
+</tr>
+<tr>
+<td>Export is darker and redder than monitoring</td>
+<td>Monitoring LUT was baked or output transform repeated</td>
+<td>Check node order and colour tags</td>
+</tr>
+<tr>
+<td>Scopes look right but the cut feels wrong</td>
+<td>Numeric neutrality is not light-direction matching</td>
+<td>Review direction and contrast across the edit</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-8">Acceptance checklist</h2>
+<ul>
+<li>[ ] Camera, Log, gamut, white balance and exposure are recorded.</li>
+<li>[ ] The subject-position gray card is visible, glare-free and shares the person's light.</li>
+<li>[ ] Conflicting sources are switched off, unified or documented as a stable design.</li>
+<li>[ ] Monitoring LUT input, purpose, output space and display state are confirmed.</li>
+<li>[ ] Technical and creative LUTs are separated; monitoring LUT does not overwrite originals.</li>
+<li>[ ] Gray card, skin, white level, black level and saturation are compared.</li>
+<li>[ ] Adjacent shots play continuously with acceptable direction, contrast and skin.</li>
+<li>[ ] The exported file passes review in its target colour space and delivery specification.</li>
+</ul>
+<h2 id="section-9">Reusable output</h2>
+<p>Download the <a href="../../../assets/templates/method-color-cast-record.en.md">Colour Cast and Adjacent-Shot Matching Record (English)</a>. Use one sheet per scene. Record capture and monitoring first, then compare adjacent shots A and B. A blank field means unverified.</p>
+<h2 id="section-10">Limits</h2>
+<ul>
+<li>This page calibrates no display and benchmarks no LUT; technical configuration depends on the equipment, media tags and delivery specification.</li>
+<li>Teaching white-balance and scene values do not transfer to every light, lens or colour space.</li>
+<li>A gray card supplies a neutral reference; it does not automatically solve mixed light, skin preference, exposure or local casts.</li>
+<li>Final acceptance uses the actual export, target playback environment and continuous adjacent-shot review, not a LUT preview or isolated scope value.</li>
+</ul><p class="media-disclosure"><strong>Image note.</strong> Covers, diagrams and step images on this page are editorial illustrations or structure diagrams, not photographs of a test performed here; they are not evidence of measured gear performance. Where an image is AI-assisted, the caption says so. Read the test conditions in the text before treating an image as proof.</p></article>
 <aside class="article-credit">
-<div class="article-credit-head"><p class="eyebrow">Author and test note</p><span class="mono">2026-11-25</span></div>
+<div class="article-credit-head"><p class="eyebrow">Author and test note</p><span class="mono">2026-11-28</span></div>
 <div class="article-credit-grid">
 <div><b>Author</b><p><a href="../../../en/about/#desk-main">TVCN Editorial</a></p></div>
 <div><b>Review</b><p>Windows 11 + Chrome; checked against public references and the field handbook; no frame-by-frame measurement is claimed.</p></div>
-<div><b>Known failure</b><p>Public case information is incomplete; gear, platform and duration limits change; every project needs its own test.</p></div>
+<div><b>Known failure</b><p>Different Logs, gamuts, LUTs and displays cannot be compared interchangeably; gray cards are affected by light, exposure, material and lenses. Correcting a global cast does not automatically fix mixed light, skin or local differences between shots.</p></div>
 <div><b>Limit</b><p>Experience-based content; it does not replace a project-specific test. Gear and platform versions change.</p></div>
 </div></aside>
 <aside class="article-sources" data-source-kind="experience">
 <div class="article-credit-head"><p class="eyebrow">经验说明 / Experience note</p><span class="mono">No external citation</span></div>
 <p class="source-types">This page separates field judgement from public references; where there is no external source, it states the field limits.</p>
-<h2 id="section-10">Experience note</h2>
-<p>Experience note:This page draws on 3 projects with one lead and a two-to-three-person crew, a fixed budget and schedule; it covers the decision order for “The Color Is Off”, not an external laboratory test, multi-camera, union crews, stunts or high-risk sets.</p></aside>
+<h2 id="section-11">Experience note</h2>
+<p>This is an original fictional teaching workflow with no real-client footage, display calibration, LUT test or audience colour research. The sequence organises capture and post records. Cameras, Logs, colour spaces, sources and displays change the required operation and result.</p></aside>
 <div class="related"><a href="/article/method-continuity-break/">Continuity Broke <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="/article/method-crew-conflict/">The Crew Is Fighting <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="https://context.tvcn.org/article/16mm/">16mm: Cinema Left the Theater <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a></div>
 </div>
 </main>
@@ -89,7 +329,7 @@
   <nav class="footer-sites" aria-label="Footer site navigation"><a class="footer-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">Main</a><a class="footer-site-link" href="https://story.tvcn.org/" data-site-nav="story">Story</a><a class="footer-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">Shoot</a><a class="footer-site-link" href="https://post.tvcn.org/" data-site-nav="post">Post</a><a class="footer-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="footer-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">Animation</a><a class="footer-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">Formats</a><a class="footer-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">Tools</a><a class="footer-site-link" href="https://context.tvcn.org/" data-site-nav="context">History</a></nav>
   <div class="static-footer-inner">
     <span>Text and diagrams CC BY-SA 4.0 · Code MIT</span>
-    <span><a href="../../../en/about/">About and standards</a> · <a href="../../../en/glossary/">Glossary</a> · <a href="../../../en/about/#corrections">Trust and corrections</a> · <a href="../../../app/?lang=en&r=article/method-color-cast" rel="nofollow">Interactive</a> · <a href="../../../en/topics/">Topics</a> · <a href="../../../en/search/">Search</a> · <a href="../../../">TVCN</a> · 2026-11-27</span>
+    <span><a href="../../../en/about/">About and standards</a> · <a href="../../../en/glossary/">Glossary</a> · <a href="../../../en/about/#corrections">Trust and corrections</a> · <a href="../../../app/?lang=en&r=article/method-color-cast" rel="nofollow">Interactive</a> · <a href="../../../en/topics/">Topics</a> · <a href="../../../en/search/">Search</a> · <a href="../../../">TVCN</a> · 2026-11-28</span>
   </div>
 </footer>
 <nav class="static-tabbar" aria-label="Bottom site navigation"><a class="tab-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">Main</a><a class="tab-site-link" href="https://story.tvcn.org/" data-site-nav="story">Story</a><a class="tab-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">Shoot</a><a class="tab-site-link" href="https://post.tvcn.org/" data-site-nav="post">Post</a><a class="tab-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="tab-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">Animation</a><a class="tab-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">Formats</a><a class="tab-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">Tools</a><a class="tab-site-link" href="https://context.tvcn.org/" data-site-nav="context">History</a></nav>

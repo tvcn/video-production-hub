@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f1eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d100f" media="(prefers-color-scheme: dark)">
 <title>AI Characters Drift · TVCN</title>
-<meta name="description" content="Build a character sheet and carry one reference into every shot.">
+<meta name="description" content="Lock character, scene, prop, lighting and camera references, then run same-condition regression checks; return drift to the layer that failed.">
 
 <meta name="author" content="TVCN Editorial">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="TVCN">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI Characters Drift · TVCN">
-<meta property="og:description" content="Build a character sheet and carry one reference into every shot.">
+<meta property="og:description" content="Lock character, scene, prop, lighting and camera references, then run same-condition regression checks; return drift to the layer that failed.">
 <meta property="og:url" content="https://tvcn.org/en/article/method-ai-consistency/">
 <meta property="og:image" content="https://tvcn.org/assets/og-cover.png">
 <meta property="og:image:alt" content="AI Characters Drift">
@@ -28,10 +28,10 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Characters Drift · TVCN">
-<meta name="twitter:description" content="Build a character sheet and carry one reference into every shot.">
+<meta name="twitter:description" content="Lock character, scene, prop, lighting and camera references, then run same-condition regression checks; return drift to the layer that failed.">
 <meta name="twitter:image" content="https://tvcn.org/assets/og-cover.png">
 <meta name="twitter:image:alt" content="AI Characters Drift">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"AI Characters Drift","description":"Build a character sheet and carry one reference into every shot.","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"en","url":"https://tvcn.org/en/article/method-ai-consistency/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"AI Characters Drift","author":{"@type":"Organization","name":"TVCN Editorial","url":"https://tvcn.org/en/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/en/article/method-ai-consistency/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/en/"},{"@type":"ListItem","position":2,"name":"AI Characters Drift","item":"https://tvcn.org/en/article/method-ai-consistency/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"AI Characters Drift","description":"Lock character, scene, prop, lighting and camera references, then run same-condition regression checks; return drift to the layer that failed.","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"en","url":"https://tvcn.org/en/article/method-ai-consistency/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"AI Characters Drift","author":{"@type":"Organization","name":"TVCN Editorial","url":"https://tvcn.org/en/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/en/article/method-ai-consistency/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/en/"},{"@type":"ListItem","position":2,"name":"AI Characters Drift","item":"https://tvcn.org/en/article/method-ai-consistency/"}]}]}</script>
 <link rel="stylesheet" href="../../../assets/article.css?v=20261127">
 <script>try{var t=localStorage.getItem('tvcn.theme')||'auto';var d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='auto'?(d?'dark':'light'):t;document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){}</script>
 </head>
@@ -51,49 +51,284 @@
 <main id="main" class="static-main" tabindex="-1">
 <div class="wrap" data-content-v2="1">
 <div class="breadcrumbs"><a href="../../../en/">Home</a><span>/</span><a href="https://tvcn.org/">Main</a><span>/</span><span>AI Characters Drift</span></div>
-<header class="article-hero"><p class="eyebrow">Main / Method card</p><h1>AI Characters Drift</h1><p class="article-deck">Build a character sheet and carry one reference into every shot.</p><div class="article-meta"><span>4 min read · Field note</span><span><a href="../../../en/about/#desk-main">TVCN Editorial</a></span><span>Edited 2026-11</span></div></header><nav class="article-toc" aria-label="On this page"><span class="toc-label">On this page</span><ol><li><a href="#section-1">Lock four things</a></li><li><a href="#section-2">Three-angle test</a></li><li><a href="#section-3">When not to force it</a></li><li><a href="#section-4">On set</a></li><li><a href="#section-5">Do this</a></li><li><a href="#section-6">Avoid</a></li><li><a href="#section-7">Boundary</a></li><li><a href="#section-8">Alternative</a></li><li><a href="#section-9">60-second test</a></li><li><a href="#section-12">Check</a></li><li><a href="#section-11">References and further reading</a></li></ol></nav>
+<header class="article-hero"><p class="eyebrow">Main / Method card</p><h1>AI Characters Drift</h1><p class="article-deck">Lock character, scene, prop, lighting and camera references, then run same-condition regression checks; return drift to the layer that failed.</p><div class="article-meta"><span>9 min read · Field note</span><span><a href="../../../en/about/#desk-main">TVCN Editorial</a></span><span>Edited 2026-11</span></div></header><nav class="article-toc" aria-label="On this page"><span class="toc-label">On this page</span><ol><li><a href="#section-1">Diagram</a></li><li><a href="#section-2">Start with the answer</a></li><li><a href="#section-3">When to use it</a></li><li><a href="#section-4">How to do it: eight steps</a></li><li><a href="#section-5">Worked example: six-shot comparison record</a></li><li><a href="#section-6">Decision table</a></li><li><a href="#section-7">Failures and fixes</a></li><li><a href="#section-8">Acceptance checklist</a></li><li><a href="#section-9">Reusable output</a></li><li><a href="#section-10">Limits</a></li><li><a href="#section-11">Experience note</a></li></ol></nav>
 
-<article class="article-body"><p>Generate front, profile and looking-down views and compare them in one image. If cheekbones, nose bridge, hairline and wardrobe do not align, do not start batch generation. Fix the references, then the prompt. When not to force it For long dialogue, complex expressions or sharing the frame with a real actor, shoot a live reference first and use generation for wides and inserts. Do not hide drift with “we&#x27;ll match it in post.”</p>
+<article class="article-body"><p class="media-disclosure"><strong>Original fictional teaching setup:</strong> the character, shots and values below demonstrate a recording method. They are not model tests, audience tests or a real client case.</p>
 
+<!-- DIAGRAM_START -->
+<h2 id="section-1">Diagram</h2>
+<figure class="article-diagram" data-media-id="method-ai-consistency-core" data-image-nature="editorial-illustration">
+  <img src="../../../assets/notes/method-ai-consistency-en.svg" width="1280" height="720" alt="Lock five layers, then change one: Character, scene, prop, light and camera need references before outputs can be compared; Send each failure back to its reference layer and repair only that layer.">
+  <figcaption>Read the three cards as one path, then check the gates and the closing acceptance line. If any gate fails, repair that stage before moving on. This is an original TVCN teaching diagram, not footage or product testing. <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span><span class="media-credit">Original TVCN diagram · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
+</figure>
+<!-- DIAGRAM_END -->
 
-<section><h2 id="section-1">Lock four things</h2>
-<ul><li><strong>Face:</strong> one front, one profile and one three-quarter reference; fix hair and brow shape. Do not rely on a text description each time.</li><li><strong>Wardrobe:</strong> material, color, collar and buttons in the character sheet; do not switch to a near-match color in the same scene.</li><li><strong>Light:</strong> key direction, color temperature and softness in the shot card; change the light before changing the face.</li><li><strong>Lens:</strong> focal length and shot size change the face. The same character on a wide and a tele looks like two people; lock the lens first.</li></ul>
-<h2 id="section-2">Three-angle test</h2>
-<p>Generate front, profile and looking-down views and compare them in one image. If cheekbones, nose bridge, hairline and wardrobe do not align, do not start batch generation. Fix the references, then the prompt.</p>
-<h2 id="section-3">When not to force it</h2>
-<p>For long dialogue, complex expressions or sharing the frame with a real actor, shoot a live reference first and use generation for wides and inserts. Do not hide drift with “we'll match it in post.”</p></section>
-<section><h2 id="section-4">On set</h2><p>Use a character sheet, three views, and one reference. Compare face, wardrobe, and hair shot by shot.</p></section>
-<section><h2 id="section-5">Do this</h2><p>AI character drift: build a character sheet and three views, then carry the same reference into every shot.</p><ol><li>Lock ten traits: age, hair, face shape, brows, nose, wardrobe, shoes, accessories, build, skin tone.</li><li>Generate front, side, and back views; choose one as the master.</li><li>Every shot carries the same reference and the same description; change only action and camera.</li></ol></section>
-<section><h2 id="section-6">Avoid</h2><p>Do not rewrite the adjectives for every shot; each one grows a different person.</p></section>
-<section><h2 id="section-7">Boundary</h2><p>This page only covers “AI Characters Drift”; it does not replace AI Rights Are Unclear, AI Looks Uncanny, 16mm: Cinema Left the Theater. When the problem belongs to one of those pages, use that page instead of adding more parameters here.</p></section>
-<section><h2 id="section-8">Alternative</h2><p>If “Lock ten traits: age, hair, face shape, brows, nose, wardrobe, shoes, accessories, build, skin tone” is not the main problem, start with “Generate front, side, and back views; choose one as the master”; only upgrade after both hold.</p></section>
-<section><h2 id="section-9">60-second test</h2><p>Run one 60-second test against check 1: Ten traits are locked and one three-view master is chosen. If check 2 (Every shot carries the same reference and the same description) does not change, do not add gear or budget.</p></section>
-<h2 id="section-12">Check</h2>
-<ul><li>Ten traits are locked and one three-view master is chosen.</li><li>Every shot carries the same reference and the same description.</li><li>Only action and camera change; the adjectives are not rewritten.</li></ul>
-
+<h2 id="section-2">Start with the answer</h2>
+<p>AI consistency is not “describe the person at greater length”. Build one reusable baseline and compare every new shot with it. Lock at least character, scene, prop, lighting and camera references; keep a generation record for each shot and change one variable at a time. Check identity and wardrobe close up, space and props wide, and path and speed in moving shots. When a layer fails, return to that layer rather than hiding drift with a promise to match it in post.</p>
+<h2 id="section-3">When to use it</h2>
+<table>
+<thead>
+<tr>
+<th>Input or condition</th>
+<th>Where to confirm it</th>
+<th>Common mistake or limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One character appears in at least two shots</td>
+<td>Shot list and cast schedule</td>
+<td>Applying a sequence workflow to a single concept image</td>
+</tr>
+<tr>
+<td>The tool accepts image, character or video references</td>
+<td>Current documentation and a small test</td>
+<td>Treating reference support as exact copying</td>
+</tr>
+<tr>
+<td>Inputs have permission for the intended use</td>
+<td>Releases and asset log</td>
+<td>Using an unclear real-person photo or client asset</td>
+</tr>
+<tr>
+<td>An identity baseline has been chosen</td>
+<td>Front, profile and three-quarter references</td>
+<td>Rewriting facial traits per shot without a master</td>
+</tr>
+<tr>
+<td>Scene and props can be numbered</td>
+<td>Scene map, prop list and photographs</td>
+<td>Writing “red cup” without its chip or position</td>
+</tr>
+<tr>
+<td>Lighting has a stated direction</td>
+<td>Lighting sketch and reference frame</td>
+<td>Changing key direction and temperature together</td>
+</tr>
+<tr>
+<td>Camera settings can be recorded</td>
+<td>Camera settings, storyboard and generation log</td>
+<td>Writing only “close-up”, omitting lens, height and move</td>
+</tr>
+</tbody>
+</table>
+<p>Use it for short films, ads, storyboard previews and small shot sequences. Prerequisites are exportable references, saved generation settings and shot-by-shot playback. Prefer a live-action baseline when continuous realistic performance is required.</p>
+<h2 id="section-4">How to do it: eight steps</h2>
+<ol>
+<li><strong>Map dependencies.</strong> Split every shot into character, scene, prop, lighting and camera fields; mark what must be inherited.</li>
+<li><strong>Build the character master.</strong> For an original fictional character, save front, profile, three-quarter and full-body references. Fix hairstyle, face shape, wardrobe and a distinctive feature.</li>
+<li><strong>Build the scene master.</strong> Save a view showing doors, windows, walls, major furniture and the standing area. Do not confuse a framing change with a scene change.</li>
+<li><strong>Build the prop master.</strong> Number key props and record colour, material, size, wear and which hand holds them. Even the direction of a cup chip matters.</li>
+<li><strong>Write the lighting card.</strong> Record key direction, colour temperature, softness, shadow direction and ambient balance. Aim for a repeatable description, not false physical precision.</li>
+<li><strong>Write the camera card.</strong> Record equivalent focal length, height, distance, shot size, movement direction and speed. Keep lens and axis stable within dialogue coverage when possible.</li>
+<li><strong>Run a three-shot regression.</strong> Generate a front close-up, profile medium and prop-led wide with the same references. Compare each layer before scaling up.</li>
+<li><strong>Log changes and retest.</strong> Change only one of action, camera position or lighting. Update the baseline after a pass; after a failure, keep the failed output and return to the responsible layer.</li>
+</ol>
+<p>Freeze the constants before testing action and camera movement. Reversing the order mixes reference errors, random variation and genuine creative changes.</p>
+<h2 id="section-5">Worked example: six-shot comparison record</h2>
+<p>Conditions: original fictional character “Alan” wears a dark blue coat, has a small mole on the right cheek and holds a red enamel cup with a chip facing right. There is one indoor scene, a front-left key light and a 50mm equivalent reference lens. Six shots total 24 seconds. Every value is a teaching setting.</p>
+<table>
+<thead>
+<tr>
+<th>Shot</th>
+<th>Locked reference</th>
+<th>Only change</th>
+<th>Comparison</th>
+<th>Result and decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01 front close-up</td>
+<td>Character master, 50mm, 1.5m height</td>
+<td>None; establishes baseline</td>
+<td>Mole, brows, hairline</td>
+<td>Pass; save as identity baseline</td>
+</tr>
+<tr>
+<td>S02 profile medium</td>
+<td>Same character and scene</td>
+<td>Camera moves right</td>
+<td>Nose bridge, ear, coat collar</td>
+<td>Pass; keep camera card</td>
+</tr>
+<tr>
+<td>S03 cup close-up</td>
+<td>Prop 01, chip facing right</td>
+<td>Hand action</td>
+<td>Rim, chip, holding hand</td>
+<td>Fingers overlap; redo action</td>
+</tr>
+<tr>
+<td>S04 window wide</td>
+<td>Scene master, front-left key</td>
+<td>Shot size becomes wide</td>
+<td>Doors, table, standing area</td>
+<td>Table shifts; return to scene reference</td>
+</tr>
+<tr>
+<td>S05 walking medium</td>
+<td>50mm, fixed path</td>
+<td>Two steps forward</td>
+<td>Wardrobe and prop inertia</td>
+<td>Cup changes hands; shorten to one step</td>
+</tr>
+<tr>
+<td>S06 turn close-up</td>
+<td>Character master, fixed light direction</td>
+<td>Expression and head turn</td>
+<td>Mole, eye shape, nose-side shadow</td>
+<td>Pass; keep as pickup template</td>
+</tr>
+</tbody>
+</table>
+<p>Use S01, S02, S04 and S06; shorten S03 and the path in S05. If the lens must change from 50mm to 35mm equivalent, establish new face-shape and space baselines instead of carrying over the close-up conclusion.</p>
+<h2 id="section-6">Decision table</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>First action</th>
+<th>Alternative</th>
+<th>How to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every shot looks like a different person</td>
+<td>Return to the character master</td>
+<td>Reduce shot-size changes</td>
+<td>Compare facial features and markers in three views</td>
+</tr>
+<tr>
+<td>Face matches but clothes do not</td>
+<td>Fix wardrobe reference and material</td>
+<td>Use a wide that hides fabric</td>
+<td>Check collar, buttons and folds</td>
+</tr>
+<tr>
+<td>The set is rebuilt each time</td>
+<td>Reduce composition changes</td>
+<td>Use single-scene establishing shots</td>
+<td>Compare doors, windows and furniture</td>
+</tr>
+<tr>
+<td>Cup details change</td>
+<td>Add a separate prop reference</td>
+<td>Keep the prop out of frame</td>
+<td>Check chip direction and holding hand</td>
+</tr>
+<tr>
+<td>Light and shadow relationships differ</td>
+<td>Fix key direction before generating</td>
+<td>Use soft light or silhouette</td>
+<td>Compare nose-side shadows and cast shadows</td>
+</tr>
+<tr>
+<td>Wide and telephoto faces differ</td>
+<td>Build a baseline for each lens</td>
+<td>Keep one lens in the scene</td>
+<td>Compare expression and distance directly</td>
+</tr>
+<tr>
+<td>References match but drift remains</td>
+<td>Save failures and shorten action</td>
+<td>Repair manually or shoot live</td>
+<td>Repeat at least three times with the same conditions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">Failures and fixes</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Actual cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The prompt keeps growing</td>
+<td>Text is compensating for missing visual references</td>
+<td>Remove repeated adjectives; add a character or prop reference</td>
+</tr>
+<tr>
+<td>The mole changes side or hair changes</td>
+<td>Identity features lack a master</td>
+<td>Choose one three-view set; fix the mole and hairline</td>
+</tr>
+<tr>
+<td>Colour is close but fabric differs</td>
+<td>Only colour was recorded, not material or reflectance</td>
+<td>Add a fabric close-up and fix the lighting</td>
+</tr>
+<tr>
+<td>Doors and windows move</td>
+<td>Framing changes were treated as scene changes</td>
+<td>Fix the scene image and camera path</td>
+</tr>
+<tr>
+<td>The cup chip disappears</td>
+<td>The prop is too small or weakly referenced</td>
+<td>Add a separate prop image or change the shot</td>
+</tr>
+<tr>
+<td>Shadows switch sides</td>
+<td>Lighting wording is vague and camera moves too</td>
+<td>Write “front-left key”; fix camera before action</td>
+</tr>
+<tr>
+<td>One fix changes the whole batch</td>
+<td>A bad reference or model version was inherited</td>
+<td>Return to the previous baseline and rerun failed shots only</td>
+</tr>
+<tr>
+<td>The face deforms during movement</td>
+<td>Static reference locks cannot cover continuous deformation</td>
+<td>Split the move, reduce occlusion or use live action</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-8">Acceptance checklist</h2>
+<ul>
+<li>[ ] All five reference types have files or explicit records; the character has a three-view baseline.</li>
+<li>[ ] Key props are numbered with colour, material, wear and position recorded.</li>
+<li>[ ] Every shot records lens, camera position, size, light direction and its single changed variable.</li>
+<li>[ ] The three-shot regression covers front, profile, prop interaction and wide space.</li>
+<li>[ ] Mole, hair, wardrobe, doors, windows and cup chip are compared item by item.</li>
+<li>[ ] Moving shots are watched at normal speed, muted and frame by frame.</li>
+<li>[ ] Failed outputs are saved with the responsible layer, fix and retest result.</li>
+<li>[ ] The final sequence plays continuously at the target size without unrecorded drift.</li>
+</ul>
+<h2 id="section-9">Reusable output</h2>
+<p>Download the <a href="../../../assets/templates/method-ai-consistency-record.en.md">AI Consistency and Regression Record (English)</a>. Use one sheet per scene: fill the five reference types first, then the single changed variable for each shot. A blank field means unverified, not passed.</p>
+<h2 id="section-10">Limits</h2>
+<ul>
+<li>This page benchmarks no specific model; reference support, parameter names and output limits depend on the actual tool version.</li>
+<li>Teaching values demonstrate the record format and make no success-rate, speed or quality promise.</li>
+<li>Identical seeds, prompts and references can still differ; continuous shots require human review.</li>
+<li>Final acceptance uses actual output files, target playback size and project shot list, not one attractive sample frame.</li>
+</ul>
+<!-- INTENT_SCOPE -->
 <blockquote>
-<p>Intent split: this page covers the practical details of “AI Characters Drift”; start with <a href="https://tools.tvcn.org/article/deep-ai-toolchain/">AI toolchain: generation, voice, render</a> for the cluster-level judgement, then return here.</p>
+<p>Intent split: this page covers reference locking and regression checks for character, scene, prop, lighting and camera. Use <a href="https://tools.tvcn.org/en/article/deep-ai-toolchain/">AI toolchain: generation, voice, render</a> to judge whether the workflow is traceable, then return here for shot and sequence consistency.</p>
 </blockquote>
-<!-- INTENT_SCOPE --><aside class="regional-note"><p><strong>Regional note for US / UK / EU readers</strong></p><p>This English page keeps mainland-China examples where they are part of the method. Read platform names as examples, not as the only market: Douyin ↔ TikTok/Reels, Bilibili ↔ YouTube, Xiaohongshu ↔ Instagram/Pinterest; RMB figures are not converted here. Contracts, tax, insurance and consent rules differ by market; use the local currency and local counsel before signing or invoicing.</p></aside><p class="media-disclosure"><strong>Image note.</strong> Covers, diagrams and step images on this page are editorial illustrations or structure diagrams, not photographs of a test performed here; they are not evidence of measured gear performance. Where an image is AI-assisted, the caption says so. Read the test conditions in the text before treating an image as proof.</p></article><figure class="article-media inline-media" data-image-nature="editorial-illustration"><img src="../../../assets/notes/method-ai-consistency.svg" alt="Editorial cover for AI Characters Drift" loading="lazy" decoding="async" width="1280" height="720"><figcaption><span>Editorial cover illustration for this page, not a set photo.</span><span class="mono">TVCN 图解</span> <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span></figcaption></figure><figure class="diagram" data-image-nature="editorial-illustration"><div class="diagram-head"><div><div class="diagram-kicker">DIAGRAM / MAIN</div><h3 class="diagram-title">Structure</h3></div><span class="mono">TVCN</span></div><div class="diagram-body"><img class="diagram-svg" src="../../../assets/notes/method-ai-consistency-steps.svg" alt="Structure diagram for AI Characters Drift." loading="lazy" decoding="async" width="1280" height="720"></div><figcaption>Watch “Lock ten traits: age, hair, face shape, brows,” and “Generate front, side, and back views; choose one”; judge whether the symptom can be restated as one observable sentence. <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span></figcaption></figure>
-
+<!-- INTENT_SCOPE --><p class="media-disclosure"><strong>Image note.</strong> Covers, diagrams and step images on this page are editorial illustrations or structure diagrams, not photographs of a test performed here; they are not evidence of measured gear performance. Where an image is AI-assisted, the caption says so. Read the test conditions in the text before treating an image as proof.</p></article>
 <aside class="article-credit">
-<div class="article-credit-head"><p class="eyebrow">Author and test note</p><span class="mono">2026-11-25</span></div>
+<div class="article-credit-head"><p class="eyebrow">Author and test note</p><span class="mono">2026-11-28</span></div>
 <div class="article-credit-grid">
 <div><b>Author</b><p><a href="../../../en/about/#desk-main">TVCN Editorial</a></p></div>
 <div><b>Review</b><p>Windows 11 + Chrome; checked against public references and the field handbook; no frame-by-frame measurement is claimed.</p></div>
-<div><b>Known failure</b><p>Public case information is incomplete; gear, platform and duration limits change; every project needs its own test.</p></div>
+<div><b>Known failure</b><p>Tools differ in support for image, character and video references; identical seeds do not guarantee consistency across versions. Close-up identity, complex occlusion and continuous action may still require manual repair, live action or shorter shots.</p></div>
 <div><b>Limit</b><p>Experience-based content; it does not replace a project-specific test. Gear and platform versions change.</p></div>
 </div></aside>
 <p class="intent-scope">Intent split: this page covers the practical details of “AI Characters Drift”; start with <a href="https://tools.tvcn.org/article/deep-ai-toolchain/">AI toolchain: generation, voice, render</a> for the cluster-level judgement, then return here.</p>
-<aside class="article-sources" data-source-kind="sourced">
-<div class="article-credit-head"><p class="eyebrow">Sources / 来源</p><span class="mono">Public references and field review</span></div>
+<aside class="article-sources" data-source-kind="experience">
+<div class="article-credit-head"><p class="eyebrow">经验说明 / Experience note</p><span class="mono">No external citation</span></div>
 <p class="source-types">This page separates field judgement from public references; where there is no external source, it states the field limits.</p>
-<h2 id="section-11">References and further reading</h2>
-<ul>
-<li>[S19] <a href="https://arxiv.org/abs/1406.2661">Generative Adversarial Nets (2014)</a> — Accessed 2026-11-26. Used to check the terminology/method/rule in the “Lock four things” section against the original GAN paper, not a product review; it does not verify numbers, model choices or on-set conclusions derived from this page, and is not a substitute for a test.</li>
-<li>[S20] <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models (2020)</a> — Accessed 2026-11-26. Used to check the terminology/method/rule in the “Lock four things” section against the original DDPM paper, not a product review; it does not verify numbers, model choices or on-set conclusions derived from this page, and is not a substitute for a test.</li>
-<li>[S04] <a href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm">CAC: Interim Measures for Generative AI Services</a> — Accessed 2026-11-26. Used to check the terminology/method/rule in the “Three failures” section against China's generative-AI service rules, not technical implementation; it does not verify numbers, model choices or on-set conclusions derived from this page, and is not a substitute for a test.</li>
-</ul></aside>
+<h2 id="section-11">Experience note</h2>
+<p>This is an original fictional teaching method with no external research or product test and no real client project. Reference locking, three-shot regression and single-variable records are workflow recommendations. Models, versions, reference quality and manual repair change the result, so every project must verify its actual outputs.</p></aside>
 <div class="related"><a href="/article/method-ai-rights/">AI Rights Are Unclear <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="/article/method-ai-uncanny/">AI Looks Uncanny <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="https://context.tvcn.org/article/16mm/">16mm: Cinema Left the Theater <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a></div>
 </div>
 </main>
@@ -101,7 +336,7 @@
   <nav class="footer-sites" aria-label="Footer site navigation"><a class="footer-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">Main</a><a class="footer-site-link" href="https://story.tvcn.org/" data-site-nav="story">Story</a><a class="footer-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">Shoot</a><a class="footer-site-link" href="https://post.tvcn.org/" data-site-nav="post">Post</a><a class="footer-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="footer-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">Animation</a><a class="footer-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">Formats</a><a class="footer-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">Tools</a><a class="footer-site-link" href="https://context.tvcn.org/" data-site-nav="context">History</a></nav>
   <div class="static-footer-inner">
     <span>Text and diagrams CC BY-SA 4.0 · Code MIT</span>
-    <span><a href="../../../en/about/">About and standards</a> · <a href="../../../en/glossary/">Glossary</a> · <a href="../../../en/about/#corrections">Trust and corrections</a> · <a href="../../../app/?lang=en&r=article/method-ai-consistency" rel="nofollow">Interactive</a> · <a href="../../../en/topics/">Topics</a> · <a href="../../../en/search/">Search</a> · <a href="../../../">TVCN</a> · 2026-11-27</span>
+    <span><a href="../../../en/about/">About and standards</a> · <a href="../../../en/glossary/">Glossary</a> · <a href="../../../en/about/#corrections">Trust and corrections</a> · <a href="../../../app/?lang=en&r=article/method-ai-consistency" rel="nofollow">Interactive</a> · <a href="../../../en/topics/">Topics</a> · <a href="../../../en/search/">Search</a> · <a href="../../../">TVCN</a> · 2026-11-28</span>
   </div>
 </footer>
 <nav class="static-tabbar" aria-label="Bottom site navigation"><a class="tab-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">Main</a><a class="tab-site-link" href="https://story.tvcn.org/" data-site-nav="story">Story</a><a class="tab-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">Shoot</a><a class="tab-site-link" href="https://post.tvcn.org/" data-site-nav="post">Post</a><a class="tab-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="tab-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">Animation</a><a class="tab-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">Formats</a><a class="tab-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">Tools</a><a class="tab-site-link" href="https://context.tvcn.org/" data-site-nav="context">History</a></nav>

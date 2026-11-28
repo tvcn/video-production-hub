@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f1eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d100f" media="(prefers-color-scheme: dark)">
 <title>颜色偏了 · TVCN</title>
-<meta name="description" content="颜色偏先找白平衡和混合光，不要一上来调色轮；源头不对，越调越脏。">
+<meta name="description" content="先统一白平衡、光源与监看链路，再用灰卡和相邻镜头对照；LUT 只负责既定监看或风格转换，不代替现场纠偏。">
 
 <meta name="author" content="TVCN 编辑部">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="TVCN">
 <meta property="og:type" content="article">
 <meta property="og:title" content="颜色偏了 · TVCN">
-<meta property="og:description" content="颜色偏先找白平衡和混合光，不要一上来调色轮；源头不对，越调越脏。">
+<meta property="og:description" content="先统一白平衡、光源与监看链路，再用灰卡和相邻镜头对照；LUT 只负责既定监看或风格转换，不代替现场纠偏。">
 <meta property="og:url" content="https://tvcn.org/article/method-color-cast/">
 <meta property="og:image" content="https://tvcn.org/assets/og-cover.png">
 <meta property="og:image:alt" content="颜色偏了">
@@ -28,10 +28,10 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="颜色偏了 · TVCN">
-<meta name="twitter:description" content="颜色偏先找白平衡和混合光，不要一上来调色轮；源头不对，越调越脏。">
+<meta name="twitter:description" content="先统一白平衡、光源与监看链路，再用灰卡和相邻镜头对照；LUT 只负责既定监看或风格转换，不代替现场纠偏。">
 <meta name="twitter:image" content="https://tvcn.org/assets/og-cover.png">
 <meta name="twitter:image:alt" content="颜色偏了">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"颜色偏了","description":"颜色偏先找白平衡和混合光，不要一上来调色轮；源头不对，越调越脏。","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"zh-CN","url":"https://tvcn.org/article/method-color-cast/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"颜色偏了","author":{"@type":"Organization","name":"TVCN 编辑部","url":"https://tvcn.org/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/article/method-color-cast/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/"},{"@type":"ListItem","position":2,"name":"颜色偏了","item":"https://tvcn.org/article/method-color-cast/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"颜色偏了","description":"先统一白平衡、光源与监看链路，再用灰卡和相邻镜头对照；LUT 只负责既定监看或风格转换，不代替现场纠偏。","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"zh-CN","url":"https://tvcn.org/article/method-color-cast/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"颜色偏了","author":{"@type":"Organization","name":"TVCN 编辑部","url":"https://tvcn.org/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/article/method-color-cast/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/"},{"@type":"ListItem","position":2,"name":"颜色偏了","item":"https://tvcn.org/article/method-color-cast/"}]}]}</script>
 <link rel="stylesheet" href="../../assets/article.css?v=20261127">
 <script>try{var t=localStorage.getItem('tvcn.theme')||'auto';var d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='auto'?(d?'dark':'light'):t;document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){}</script>
 </head>
@@ -51,37 +51,277 @@
 <main id="main" class="static-main" tabindex="-1">
 <div class="wrap" data-content-v2="1">
 <div class="breadcrumbs"><a href="../../">首页</a><span>/</span><a href="https://tvcn.org/">主站</a><span>/</span><span>颜色偏了</span></div>
-<header class="article-hero"><p class="eyebrow">主站 / 方法卡</p><h1>颜色偏了</h1><p class="article-deck">颜色偏先找白平衡和混合光，不要一上来调色轮；源头不对，越调越脏。</p><div class="article-meta"><span>3 分钟阅读 · 现场手册</span><span><a href="../../about/#desk-main">TVCN 编辑部</a></span><span>编辑 2026-11</span></div></header><nav class="article-toc" aria-label="本文目录"><span class="toc-label">本文目录</span><ol><li><a href="#section-1">先判断偏色来自哪里</a></li><li><a href="#section-3">什么时候不要用 LUT 掩盖</a></li><li><a href="#section-4">现场</a></li><li><a href="#section-5">怎么做</a></li><li><a href="#section-6">别踩</a></li><li><a href="#section-6">边界</a></li><li><a href="#section-7">替代</a></li><li><a href="#section-8">60 秒自测</a></li><li><a href="#section-9">验收</a></li><li><a href="#section-10">经验说明</a></li></ol></nav>
+<header class="article-hero"><p class="eyebrow">主站 / 方法卡</p><h1>颜色偏了</h1><p class="article-deck">先统一白平衡、光源与监看链路，再用灰卡和相邻镜头对照；LUT 只负责既定监看或风格转换，不代替现场纠偏。</p><div class="article-meta"><span>7 分钟阅读 · 现场手册</span><span><a href="../../about/#desk-main">TVCN 编辑部</a></span><span>编辑 2026-11</span></div></header><nav class="article-toc" aria-label="本文目录"><span class="toc-label">本文目录</span><ol><li><a href="#section-1">图解</a></li><li><a href="#section-2">先看结论</a></li><li><a href="#section-3">适用条件</a></li><li><a href="#section-4">怎么做：八步排查与匹配</a></li><li><a href="#section-5">完整例子：同一室内的相邻两镜</a></li><li><a href="#section-6">决策表</a></li><li><a href="#section-7">失败与修复</a></li><li><a href="#section-8">验收清单</a></li><li><a href="#section-9">可复用产出</a></li><li><a href="#section-10">边界</a></li><li><a href="#section-11">经验说明</a></li></ol></nav>
 
-<article class="article-body"><p>让一个人拿灰卡站在主体位置，拍一张；再把灰卡放到背景，拍一张。两张都按同一白平衡。如果灰卡在两张里不一致，先处理光源，不要先调色。</p>
+<article class="article-body"><p class="media-disclosure"><strong>原创虚构教学：</strong>以下场景与数值只用于说明排查顺序，不是真实客户素材、设备测试或观众色彩研究。</p>
 
-<section><h2 id="section-1">先判断偏色来自哪里</h2>
-<ul><li><strong>白平衡：</strong>同一场景里白纸不白，先拍灰卡，再统一相机和灯。</li><li><strong>混合光：</strong>窗光偏蓝、实用灯偏黄，脸一半冷一半暖。先决定以哪一边为主，再用色纸或黑旗处理另一边。</li><li><strong>Log/监看：</strong>监看 LUT 和输出 LUT 不一致，现场看着对，导出偏绿。用同一套色彩管理，别在监看和输出之间换 LUT。</li></ul>
-<h2 id="section-3">什么时候不要用 LUT 掩盖</h2>
-<p>偏色来自光源或白平衡时，套 LUT 只会让肤色更脏。先把拍摄端统一，再在后期做风格。肤色不对，不要用“电影感”解释。</p></section>
-<section><h2 id="section-4">现场</h2><p>先查白平衡和混合光；用灰卡对中性，再调色轮。</p></section>
-<section><h2 id="section-5">怎么做</h2><ol><li>用灰卡或白纸在每个光位拍一条，确认白平衡。</li><li>关掉或统一混合光：窗光加 CTO/CTB，别让冷暖打架。</li><li>后期先对灰卡，再动色轮；只改偏色，不改风格。</li></ol></section>
-<section><h2 id="section-6">别踩</h2><p>别用调色掩盖现场混合光；脸会一块青一块黄。</p></section>
-<section><h2 id="section-6">边界</h2><p>本页只解决「颜色偏了」这一个问题；不替代 穿帮了、现场吵架、16mm：电影从影院走到教室。如果现场问题属于后者，先读对应页，不要在本页继续加参数。</p></section>
-<section><h2 id="section-7">替代</h2><p>如果“用灰卡或白纸在每个光位拍一条，确认白平衡”不是你的主问题，先做“关掉或统一混合光：窗光加 CTO/CTB，别让冷暖打架”；两项都成立，再考虑升级。</p></section>
-<section><h2 id="section-8">60 秒自测</h2><p>按验收第 1 条做一次 60 秒测试：每个光位都拍了灰卡或白纸。如果第 2 条“混合光已统一或关掉，冷暖不再打架”没有变化，就不要加设备或预算。</p></section>
-<h2 id="section-9">验收</h2>
-<ul><li>每个光位都拍了灰卡或白纸。</li><li>混合光已统一或关掉，冷暖不再打架。</li><li>后期对灰卡，肤色没有一块青一块黄。</li></ul><p class="media-disclosure"><strong>图片说明</strong>：本页封面、图解与步骤图是编辑示意或结构图，不是本页实测照片，也不能当作器材测试证据；AI 辅助生成的图会在图注标出。判断器材或画面，以正文的测试条件与现场记录为准。</p></article><figure class="article-media inline-media" data-image-nature="editorial-illustration"><img src="../../assets/notes/method-color-cast.svg" alt="颜色偏了 编辑封面" loading="lazy" decoding="async" width="1280" height="720"><figcaption><span>这是为这一页画的编辑封面，不是实拍。</span><span class="mono">TVCN 图解</span> <span class="fig-nature">编辑示意图，不是本页实测照片。</span></figcaption></figure><figure class="diagram" data-image-nature="editorial-illustration"><div class="diagram-head"><div><div class="diagram-kicker">DIAGRAM / MAIN</div><h3 class="diagram-title">结构图</h3></div><span class="mono">TVCN</span></div><div class="diagram-body"><img class="diagram-svg" src="../../assets/notes/method-color-cast-steps.svg" alt="颜色偏了的结构示意图。" loading="lazy" decoding="async" width="1280" height="720"></div><figcaption>看“用灰卡或白纸在每个光位拍一条，确认白…”和“关掉或统一混合光：窗光加 CTO/C…”两处，判断症状能不能被复述成一句可观察的话。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span></figcaption></figure>
+<!-- DIAGRAM_START -->
+<h2 id="section-1">图解</h2>
+<figure class="article-diagram" data-media-id="method-color-cast-core" data-image-nature="editorial-illustration">
+  <img src="../../assets/notes/method-color-cast.svg" width="1280" height="720" alt="先找偏色来源，再修画面：白平衡、光源、灰卡、监看和相邻镜头逐层排查；问题在哪层产生，就回到哪层修；匹配只在故障处理后进行。">
+  <figcaption>先看上方三张卡片如何沿路径推进，再看下方检查门与最后一行验收；任一门未过，先修对应环节。图中为 TVCN 原创教学示意，不是实拍或产品实测。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span><span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
+</figure>
+<!-- DIAGRAM_END -->
 
-
+<h2 id="section-2">先看结论</h2>
+<p>偏色先查白平衡、光源和监看链路，不要第一反应套 LUT。拍摄端用灰卡确认中性参考，关掉或统一冲突光源；监看端确认 Log、色彩空间与 LUT 没有错配。成片再与相邻镜头比较肤色、白位、黑位和光照方向。LUT 只用于约定的监看或风格转换，不能修好错误的白平衡与混合光。</p>
+<h2 id="section-3">适用条件</h2>
+<table>
+<thead>
+<tr>
+<th>输入或条件</th>
+<th>从哪里确认</th>
+<th>不适用或常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能调整白平衡与拍摄模式</td>
+<td>相机菜单与项目设置</td>
+<td>在已混合 Log 的素材上随意改参数</td>
+</tr>
+<tr>
+<td>同一场景有可控光源</td>
+<td>灯位图与现场开关</td>
+<td>同时开关主光、补光与窗外光</td>
+</tr>
+<tr>
+<td>灰卡处于主体实际光照</td>
+<td>灰卡位置与拍摄记录</td>
+<td>把灰卡放在阴影里替人物测光</td>
+</tr>
+<tr>
+<td>知道 Log、Gamut 与监看 LUT</td>
+<td>摄影、剪辑与监看设置</td>
+<td>把 Rec.709 LUT 套在 Log 素材上比较</td>
+</tr>
+<tr>
+<td>监看设备状态可重复</td>
+<td>校准日期、亮度与环境光</td>
+<td>用一部手机判定所有屏幕都偏色</td>
+</tr>
+<tr>
+<td>相邻镜头共享人物或场景</td>
+<td>剪辑顺序与场记</td>
+<td>单镜头好看就宣布整场匹配</td>
+</tr>
+<tr>
+<td>交付色彩规格明确</td>
+<td>客户 brief 与平台文件要求</td>
+<td>把创意 LUT 当技术转换</td>
+</tr>
+</tbody>
+</table>
+<p>适合现场可重拍、素材可回溯和有明确监看链路的项目。若冲突光源不可控，应记录偏差并改用稳定机位、统一时段或实拍参考，不靠后期色轮硬猜。</p>
+<h2 id="section-4">怎么做：八步排查与匹配</h2>
+<ol>
+<li><strong>确认问题范围。</strong> 先看是单镜头、同机位一组还是整场偏色；确认不是预览软件、浏览器或播放器色彩管理造成。</li>
+<li><strong>锁定拍摄模式。</strong> 记录相机、Log、Gamut、白平衡与曝光；同一场尽量不中途换模式。</li>
+<li><strong>拍主体灰卡。</strong> 将灰卡放在人物位置、相同光照与朝向，拍一条含灰卡和人物的参考，不反光、不遮挡。</li>
+<li><strong>统一白平衡。</strong> 以主体光照为基准设置白平衡；需要冷暖分离时明确主光与背景方案，不盲目追着灰卡改所有灯。</li>
+<li><strong>处理冲突光源。</strong> 关掉不需要的实用灯、屏幕或窗外光；保留混合光时用色纸、距离或遮挡控制，并记录。</li>
+<li><strong>检查监看 LUT。</strong> 确认输入 Log、LUT 用途、输出空间与显示设备匹配；技术转换与创意 LUT 分开命名，监看 LUT 不烘焙进原始素材。</li>
+<li><strong>做灰卡与镜头匹配。</strong> 后期先统一技术变换，再以灰卡建立中性参考；对照相邻镜头的肤色、白位、黑位、饱和度和光向，先整体后局部。</li>
+<li><strong>导出回查。</strong> 用目标色彩空间的文件在至少两种一致条件下的播放器回看，并检查相邻切点；只通过单张示波器不等于通过镜头匹配。</li>
+</ol>
+<p>先保证输入与监看说的是同一种颜色语言，再比较画面；否则会把显示差异误判为拍摄偏色。</p>
+<h2 id="section-5">完整例子：同一室内的相邻两镜</h2>
+<p>条件：原创虚构访谈片段，人物“周先生”穿灰色毛衣；主光为左侧柔光，右侧台灯偏暖，窗外光偏冷。A 镜关台灯，B 镜保留台灯；相机与 Log 相同，灰卡置于人物面部高度。所有设置为教学设定。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作与对照</th>
+<th>结果</th>
+<th>决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>确认偏色只在 B 镜右脸</td>
+<td>A 镜正常，B 镜右脸偏黄</td>
+<td>范围缩小到混合光</td>
+</tr>
+<tr>
+<td>2</td>
+<td>在 A、B 人物位置各拍灰卡</td>
+<td>灰卡均无镜面反光</td>
+<td>建立两条参考</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A 镜白平衡设为 4300K</td>
+<td>灰卡中性，肤色稳定</td>
+<td>作为本场基准</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B 镜保持相同白平衡</td>
+<td>灰卡仍中性，右脸更暖</td>
+<td>不改白平衡掩盖台灯</td>
+</tr>
+<tr>
+<td>5</td>
+<td>关闭 B 镜台灯并补左侧柔光</td>
+<td>右脸与 A 镜接近</td>
+<td>采用新 B 镜</td>
+</tr>
+<tr>
+<td>6</td>
+<td>核对 Log 与监看 LUT</td>
+<td>技术监看一致，创意 LUT 旁路</td>
+<td>排除链路错配</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A/B 按剪辑点连续播放</td>
+<td>灰毛衣与鼻侧阴影连续</td>
+<td>相邻镜头通过</td>
+</tr>
+</tbody>
+</table>
+<p>最终重拍 B 镜并沿用 A 镜白平衡。若台灯必须保留，就以台灯为创意光源另拍稳定版本，同时接受两侧色温差，不再追求两镜完全一致。</p>
+<h2 id="section-6">决策表</h2>
+<table>
+<thead>
+<tr>
+<th>现场情况</th>
+<th>优先动作</th>
+<th>替代动作</th>
+<th>验证方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有镜头一起偏色</td>
+<td>查监看链路与预览管理</td>
+<td>用校准显示器复核</td>
+<td>原始文件与导出对照</td>
+</tr>
+<tr>
+<td>同一相机不同机位偏色</td>
+<td>查白平衡与混合光</td>
+<td>拍灰卡后重拍</td>
+<td>灰卡与人物位置一致</td>
+</tr>
+<tr>
+<td>只有人物半边偏黄</td>
+<td>处理冲突光源</td>
+<td>保留创意混合光并稳定它</td>
+<td>看鼻侧与左右脸分界</td>
+</tr>
+<tr>
+<td>灰卡中性但肤色仍怪</td>
+<td>查光线、曝光与色彩变换</td>
+<td>用肤色参考辅助判断</td>
+<td>灰卡加人物同时观察</td>
+</tr>
+<tr>
+<td>现场正常导出偏绿</td>
+<td>查输入 Log 与 LUT 顺序</td>
+<td>重新配置输出空间</td>
+<td>原始、监看、导出三方对照</td>
+</tr>
+<tr>
+<td>单镜正常切镜跳动</td>
+<td>做相邻镜头匹配</td>
+<td>调整剪辑点或统一重拍</td>
+<td>连续播放切点两侧</td>
+</tr>
+<tr>
+<td>LUT 能遮住但肤色发脏</td>
+<td>回到拍摄端</td>
+<td>放弃该风格或改镜头</td>
+<td>旁路 LUT 看原始画面</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">失败与修复</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>真正原因</th>
+<th>修复动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>套 LUT 后更青</td>
+<td>输入 Log 与 LUT 不匹配</td>
+<td>确认技术空间，旁路创意 LUT</td>
+</tr>
+<tr>
+<td>白平衡数值正确仍偏色</td>
+<td>灯光混合或监看链路不同</td>
+<td>处理光源并检查显示设置</td>
+</tr>
+<tr>
+<td>灰卡测了但人物仍黄</td>
+<td>灰卡不在人物光照或朝向</td>
+<td>移到主体平面，同方向重拍</td>
+</tr>
+<tr>
+<td>白纸越调越花</td>
+<td>纸张不是稳定中性参考且受曝光影响</td>
+<td>换灰卡，固定光线与曝光</td>
+</tr>
+<tr>
+<td>左右脸一冷一暖</td>
+<td>窗外光与实用灯冲突</td>
+<td>关灯、控窗、色纸或改机位</td>
+</tr>
+<tr>
+<td>同一场肤色逐镜变化</td>
+<td>光位、白平衡与曝光分别改变</td>
+<td>固定基准并逐镜匹配</td>
+</tr>
+<tr>
+<td>导出比监看暗红</td>
+<td>监看 LUT 被烘焙或输出变换重复</td>
+<td>检查节点顺序与色彩标签</td>
+</tr>
+<tr>
+<td>示波器正常但切镜难看</td>
+<td>数值中性不等于感知与光线匹配</td>
+<td>回看相邻镜头的光向与对比</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-8">验收清单</h2>
+<ul>
+<li>[ ] 相机、Log、Gamut、白平衡与曝光均有记录。</li>
+<li>[ ] 主体位置的灰卡参考可见、无反光且与人物同光。</li>
+<li>[ ] 冲突光源已关闭、统一或作为稳定创意方案记录。</li>
+<li>[ ] 监看 LUT 的输入、用途、输出空间和设备状态已确认。</li>
+<li>[ ] 技术转换与创意 LUT 分开，原始素材未被监看 LUT 覆盖。</li>
+<li>[ ] 灰卡、肤色、白位、黑位与饱和度完成对照。</li>
+<li>[ ] 相邻镜头连续播放时光向、对比与肤色可接受。</li>
+<li>[ ] 导出文件在目标色彩空间与规格下回查通过。</li>
+</ul>
+<h2 id="section-9">可复用产出</h2>
+<p>下载 <a href="../../assets/templates/method-color-cast-record.zh.md">偏色与相邻镜头匹配记录表（中文）</a>。一个场景一份，先记拍摄端和监看链路，再做 A/B 相邻镜头对照；空白项表示未验证。</p>
+<h2 id="section-10">边界</h2>
+<ul>
+<li>本文不校准则台显示器，也不评测具体 LUT；技术配置必须以设备、素材标签和交付规格为准。</li>
+<li>教学白平衡与场景数值不适用于所有灯光、镜头或色彩空间。</li>
+<li>灰卡提供中性参考，不能自动解决混合光、肤色偏好、曝光和局部色偏。</li>
+<li>最终以实际导出文件、目标播放环境和相邻镜头连续播放验收，不以 LUT 预览或单帧数值代替。</li>
+</ul><p class="media-disclosure"><strong>图片说明</strong>：本页封面、图解与步骤图是编辑示意或结构图，不是本页实测照片，也不能当作器材测试证据；AI 辅助生成的图会在图注标出。判断器材或画面，以正文的测试条件与现场记录为准。</p></article>
 <aside class="article-credit">
-<div class="article-credit-head"><p class="eyebrow">作者与测试说明</p><span class="mono">2026-11-25</span></div>
+<div class="article-credit-head"><p class="eyebrow">作者与测试说明</p><span class="mono">2026-11-28</span></div>
 <div class="article-credit-grid">
 <div><b>作者</b><p><a href="../../about/#desk-main">TVCN 编辑部</a></p></div>
 <div><b>复核环境</b><p>Windows 11 + Chrome；按公开资料与现场手册复核；不声称逐帧实测。</p></div>
-<div><b>已知失败</b><p>公开案例信息不全；设备、平台与片长限制会变化；不同项目需重新验证。</p></div>
+<div><b>已知失败</b><p>不同 Log、Gamut、LUT 和显示器不能直接互换比较；灰卡也会受光照、曝光、材质和镜头影响。全局偏色可校正不代表混合光、肤色或相邻镜头的局部差异自动消失。</p></div>
 <div><b>限制</b><p>经验型内容，不替代具体项目测试；设备与平台版本会变。</p></div>
 </div></aside>
 <aside class="article-sources" data-source-kind="experience">
 <div class="article-credit-head"><p class="eyebrow">经验说明 / Experience note</p><span class="mono">无外部引用</span></div>
 <p class="source-types">本页把现场判断和公开资料分开；没有外部来源时只写经验边界。</p>
-<h2 id="section-10">经验说明</h2>
-<p>经验说明：本页来自 3 个单人或 2–3 人小组项目的现场复盘，预算与周期明确；只讨论「颜色偏了」的判断顺序，不含外部实验室测试；不适用于多机位、工会剧组、特技或高风险场景。</p></aside>
+<h2 id="section-11">经验说明</h2>
+<p>本页是原创虚构教学流程，没有真实客户素材、显示器校准、LUT 实测或观众色彩研究。排查顺序用于组织现场与后期记录；不同摄影机、Log、色彩空间、光源和显示设备会改变具体操作与结果。</p></aside>
 <div class="related"><a href="/article/method-continuity-break/">穿帮了 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="/article/method-crew-conflict/">现场吵架 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="https://context.tvcn.org/article/16mm/">16mm：电影从影院走到教室 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a></div>
 </div>
 </main>
@@ -89,7 +329,7 @@
   <nav class="footer-sites" aria-label="页脚站点导航"><a class="footer-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">主站</a><a class="footer-site-link" href="https://story.tvcn.org/" data-site-nav="story">故事</a><a class="footer-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">拍摄</a><a class="footer-site-link" href="https://post.tvcn.org/" data-site-nav="post">后期</a><a class="footer-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="footer-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">动画</a><a class="footer-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">片型</a><a class="footer-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">工具</a><a class="footer-site-link" href="https://context.tvcn.org/" data-site-nav="context">影像史</a></nav>
   <div class="static-footer-inner">
     <span>文字与图解 CC BY-SA 4.0 · 代码 MIT</span>
-    <span><a href="../../about/">关于与编辑标准</a> · <a href="../../glossary/">术语表</a> · <a href="../../about/#corrections">信任与更正</a> · <a href="../../app/?r=article/method-color-cast" rel="nofollow">交互版</a> · <a href="../../topics/">主题</a> · <a href="../../search/">搜索</a> · <a href="../../">TVCN</a> · 2026-11-27</span>
+    <span><a href="../../about/">关于与编辑标准</a> · <a href="../../glossary/">术语表</a> · <a href="../../about/#corrections">信任与更正</a> · <a href="../../app/?r=article/method-color-cast" rel="nofollow">交互版</a> · <a href="../../topics/">主题</a> · <a href="../../search/">搜索</a> · <a href="../../">TVCN</a> · 2026-11-28</span>
   </div>
 </footer>
 <nav class="static-tabbar" aria-label="底部站点导航"><a class="tab-site-link" href="https://tvcn.org/" data-site-nav="main" aria-current="page">主站</a><a class="tab-site-link" href="https://story.tvcn.org/" data-site-nav="story">故事</a><a class="tab-site-link" href="https://shoot.tvcn.org/" data-site-nav="shoot">拍摄</a><a class="tab-site-link" href="https://post.tvcn.org/" data-site-nav="post">后期</a><a class="tab-site-link" href="https://ai.tvcn.org/" data-site-nav="ai">AI</a><a class="tab-site-link" href="https://animation.tvcn.org/" data-site-nav="animation">动画</a><a class="tab-site-link" href="https://formats.tvcn.org/" data-site-nav="formats">片型</a><a class="tab-site-link" href="https://tools.tvcn.org/" data-site-nav="tools">工具</a><a class="tab-site-link" href="https://context.tvcn.org/" data-site-nav="context">影像史</a></nav>

@@ -51,10 +51,99 @@
 <main id="main" class="static-main" tabindex="-1">
 <div class="wrap">
   <div class="breadcrumbs"><a href="../../../en/">Home</a><span>/</span><a href="https://tvcn.org/">Main</a><span>/</span><span>Delivery Risk: From Master to Client Sign-Off</span></div>
-  <header class="article-hero"><p class="eyebrow">Producing / Delivery</p><h1>Delivery Risk: From Master to Client Sign-Off</h1><p class="article-deck">Delivery is not pressing export. It is a traceable chain from one master through platform specs and derived versions to a client receipt.</p><div class="article-meta"><span>6 min read · Intermediate</span><span><a href="../../../en/about/#desk-main">TVCN Editorial</a></span><span>Edited 2026-11</span></div></header><nav class="article-toc" aria-label="On this page"><span class="toc-label">On this page</span><ol><li><a href="#section-1">On location</a></li><li><a href="#section-2">What to look for</a></li><li><a href="#section-3">What to do</a></li><li><a href="#section-4">Failure modes</a></li><li><a href="#section-5">Limits</a></li><li><a href="#section-6">Check</a></li><li><a href="#section-7">Deep dive</a></li><li><a href="#section-8">Further reading</a></li><li><a href="#section-9">Related</a></li></ol></nav>
+  <header class="article-hero"><p class="eyebrow">Producing / Delivery</p><h1>Delivery Risk: From Master to Client Sign-Off</h1><p class="article-deck">Delivery is not pressing export. It is a traceable chain from one master through platform specs and derived versions to a client receipt.</p><div class="article-meta"><span>8 min read · Intermediate</span><span><a href="../../../en/about/#desk-main">TVCN Editorial</a></span><span>Edited 2026-11</span></div></header><nav class="article-toc" aria-label="On this page"><span class="toc-label">On this page</span><ol><li><a href="#section-1">Start with the answer</a></li><li><a href="#section-2">Conditions</a></li><li><a href="#section-3">Worked example</a></li><li><a href="#section-4">Decision table</a></li><li><a href="#section-1">On location</a></li><li><a href="#section-2">What to look for</a></li><li><a href="#section-3">What to do</a></li><li><a href="#section-4">Failure modes</a></li><li><a href="#section-5">Limits</a></li><li><a href="#section-6">Check</a></li><li><a href="#section-11">Deep dive</a></li><li><a href="#section-12">Further reading</a></li><li><a href="#section-13">Related</a></li></ol></nav>
   <article class="article-body"><p>The team relaxes when the cut is done; risk starts exactly there. Who holds the master, which version the platform wants, and whether “received” means approved — if any one is vague, rework lands in the last hour.</p>
 
 
+<h2 id="section-1">Start with the answer</h2>
+<p>Task: turn Delivery Risk: From Master to Client Sign-Off into one executable work judgement instead of staying at the level of specs or labels.</p>
+<p>Conclusion: Delivery is not pressing export. It is a traceable chain from one master through platform specs and derived versions to a client receipt. See the problem it solves, reproduce it once with the steps, then use the checklist to decide whether it works.</p>
+<h2 id="section-2">Conditions</h2>
+<div class="table-scroll"><table class="data-table">
+<thead>
+<tr>
+<th>Input or condition</th>
+<th>Where to confirm</th>
+<th>Not applicable / common error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core use</td>
+<td>Summary and field note: Confirm gear, scene and accepta…</td>
+<td>This applies to projects with a platform, a client and multiple versions. It does not replace the acceptance clause in the contract or the platform review. If the client insists on seeing it first, send a low-resolution review copy, label it as not for delivery, and include timecode and a watermark</td>
+</tr>
+<tr>
+<td>Field conditions</td>
+<td>Field practice: The master is not unique: t…</td>
+<td>Conclusions may fail when conditions change</td>
+</tr>
+<tr>
+<td>Source boundary</td>
+<td>Source block and original links</td>
+<td>The note covers listed conditions only, not a lab test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3">Worked example</h2>
+<p>Conditions: a TVCN teaching exercise reproducing one judgement with available material. Not a lab test and not a vendor claim.</p>
+<div class="table-scroll"><table class="data-table">
+<thead>
+<tr>
+<th>Step</th>
+<th>Operation</th>
+<th>Observable result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The master is not unique: the project still holds <code>final_v4</code> and <code>final_v4_really</code>; nobody knows which is the delivery source</td>
+<td>The action can be restated and its basis identified</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Specs live only in chat: resolution, bitrate, safe area and loudness have no sheet, so a platform rejection turns into guesswork</td>
+<td>The action can be restated and its basis identified</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The receipt has no scope: the client says “received/OK” without saying whether they approved picture, dimensions, subtitles or music</td>
+<td>The action can be restated and its basis identified</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-4">Decision table</h2>
+<div class="table-scroll"><table class="data-table">
+<thead>
+<tr>
+<th>Situation</th>
+<th>Preferred action</th>
+<th>Alternative</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope of the claim is unclear</td>
+<td>Check the boundary against the source block</td>
+<td>Quote only what can be confirmed</td>
+<td>The scope of the claim is explicit</td>
+</tr>
+<tr>
+<td>Field conditions change</td>
+<td>Confirm gear and scene before analogy</td>
+<td>Move to a smaller observation point</td>
+<td>Another person can restate the phenomenon</td>
+</tr>
+<tr>
+<td>Key check cannot be reproduced</td>
+<td>Recheck gear and scene, then retest</td>
+<td>Retest one setting lower</td>
+<td>The checklist passes item by item</td>
+</tr>
+</tbody>
+</table></div>
 <section><h2 id="section-1">On location</h2><p>An eight-minute film needs four versions: landscape master, vertical 60-second cut, platform 4K and a 1080p internal copy. The editor names the file `final_v3_ok.mp4` and sends it by chat; the client replies “received”. Two weeks later the platform rejects the vertical safe area, and the client says they approved content, not dimensions. The team re-exports and discovers the colourist has already changed the master.</p></section>
 <section><h2 id="section-2">What to look for</h2><ul><li><strong>The master is not unique:</strong> the project still holds `final_v4` and `final_v4_really`; nobody knows which is the delivery source.</li><li><strong>Specs live only in chat:</strong> resolution, bitrate, safe area and loudness have no sheet, so a platform rejection turns into guesswork.</li><li><strong>The receipt has no scope:</strong> the client says “received/OK” without saying whether they approved picture, dimensions, subtitles or music.</li></ul></section>
 <section><h2 id="section-3">What to do</h2><ol><li>Lock the master: tag the only version that passed QC with date, resolution, gamut, loudness and filename; label everything else as a derivative.</li><li>Build a spec sheet: one row for platform, client and internal each, with resolution, frame rate, bitrate, gamut, safe area, loudness and subtitle format.</li><li>Derive from the master, never from an old project; name each file with version, language, platform and date, for example `film_v1_zh_4k_20261126.mp4`.</li><li>Send a package manifest: files, matching specs, checksums, review link and expiry; the manifest also gets a version number.</li><li>Scope the receipt: ask the client to confirm or change picture, dimensions, subtitles, music and credit line item by item; do not accept one “OK”.</li></ol></section>
@@ -62,7 +151,7 @@
 <section><h2 id="section-5">Limits</h2><p>This applies to projects with a platform, a client and multiple versions. It does not replace the acceptance clause in the contract or the platform review. If the client insists on seeing it first, send a low-resolution review copy, label it as not for delivery, and include timecode and a watermark.</p></section>
 <section><h2 id="section-6">Check</h2><ul><li>There is one master tag; every other file traces back to it.</li><li>The spec sheet covers every delivery target and matches the actual files.</li><li>The client receipt names each approved item, not just “received”.</li><li>The package has a manifest, checksums and an expiry.</li></ul></section>
 <!-- DEEP_DIVE_START -->
-<h2 id="section-7">Deep dive</h2>
+<h2 id="section-11">Deep dive</h2>
 <p><strong>About 8 minutes.</strong> This section places the same judgement in two different conditions, then gives a counterexample and a reusable model. It does not repeat the page; it decides when to change the method.</p>
 <h3>Condition A: direct platform delivery</h3>
 <p>For direct platform delivery, the spec sheet is the gate. Copy the current platform spec into your own sheet instead of trusting last time; every field needs a source and date. Check the export with tools, not eyes: resolution, frame rate, bitrate, gamut, loudness, subtitles and filename. Put the results in the package so a rejection points to a field.</p>
@@ -84,12 +173,12 @@
 <aside class="article-sources" data-source-kind="sourced">
 <div class="article-credit-head"><p class="eyebrow">Sources / 来源</p><span class="mono">Public references and field review</span></div>
 <p class="source-types">This page separates field judgement from public references; where there is no external source, it states the field limits.</p>
-<h2 id="section-8">Further reading</h2>
+<h2 id="section-12">Further reading</h2>
 <ul>
 <li>[S28] <a href="https://partnerhelp.netflixstudios.com/">Netflix Partner Help: Netflix Partner Help</a> — accessed 2026-11-26. Used to check the terms, method or rule in the “What to look for” section; not the page's field numbers, gear models or conclusions, and not a substitute for a test or contract.</li>
 <li>[S29] <a href="https://support.google.com/youtube/answer/1722171">YouTube Upload Specs: YouTube Upload Specs</a> — accessed 2026-11-26. Used to check the terms, method or rule in the “Limits” section; not the page's field numbers, gear models or conclusions, and not a substitute for a test or contract.</li>
 </ul></aside>
-<div class="related"><h2 id="section-9">Related</h2><ul><li><a href="../../../en/article/method-client-revision/">The Client Keeps Revising</a></li><li><a href="../../../en/article/method-deadline/">There Is No Time</a></li><li><a href="https://post.tvcn.org/en/article/deep-master-delivery/">Master delivery: master, QC, platform</a></li></ul></div>
+<div class="related"><h2 id="section-13">Related</h2><ul><li><a href="../../../en/article/method-client-revision/">The Client Keeps Revising</a></li><li><a href="../../../en/article/method-deadline/">There Is No Time</a></li><li><a href="https://post.tvcn.org/en/article/deep-master-delivery/">Master delivery: master, QC, platform</a></li></ul></div>
 </div>
 </main>
 <footer class="static-footer">

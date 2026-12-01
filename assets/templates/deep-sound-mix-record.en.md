@@ -2,6 +2,12 @@
 
 > Copy one sheet per exercise. Record observable facts only; every conclusion must be checkable from ticks and playback.
 
+## Filled example (from this page worked example, not client data)
+
+| Condition | Action | Pass signal |
+|---|---|---|
+| Solo dialogue once; mark 2 unclear lines and fix them | Solo dialogue once; mark 2 unclear lines and fix them | 2 fixes are understood without subtitles |
+
 ## Condition sheet
 | Input or condition | Where to confirm | Not applicable / common error | This run |
 |---|---|---|---|
@@ -9,13 +15,24 @@
 | Loudness: Platform Target and True Peak | Single page and project file | Do not fill every quiet beat with Foley; silence has weight too. |  |
 | Foley: Steps, Cloth, Doors | Single page and reviewer | Only the result is kept, not the condition |  |
 
-## A/B variable log
+## Page-specific fields
+
+| Field | This run |
+|---|---|
+| 2 dialogue fixes from 1 solo pass |  |
+| room tone across 1 cut |  |
+| platform target and -1 dB true peak |  |
+| 1 quiet beat before music |  |
+| 3 Foley types: feet, cloth and door handle |  |
+| 2 dynamic passages after ambience |  |
+
+## Variable log
 | Version | Only change | Before | After | Observable signal | Keep/revert |
 |---|---|---|---|---|---|
-| Fallback A | Baseline |  |  |  |  |
-| Candidate B |  |  |  |  |  |
+| Baseline | Starting state |  |  |  |  |
+| Changed |  |  |  |  |  |
 
-## Three gates
+## Checks
 - [ ] Dialogue is clear without captions
 - [ ] Ambience is continuous across every cut
 - [ ] Effects match screen direction
@@ -26,7 +43,7 @@
 |  |  |  |  |  |
 
 ## Acceptance
-- [ ] The two versions differ in one variable
+- [ ] One variable changed per round, with the change and signal recorded
 - [ ] Failed version archived
 - [ ] Another person repeated the run from the record
 - [ ] Keep/revert decision has a written reason

@@ -59,6 +59,11 @@
   <img src="../../assets/notes/deep-delivery-risk.svg" alt="看母版、规格、派生和回执是否分开；任何一段靠聊天记录补，交付就没有真正完成。">
   <figcaption>看母版、规格、派生和回执是否分开；任何一段靠聊天记录补，交付就没有真正完成。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span><span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
 </figure>
+
+<figure class="article-diagram" data-media-id="path-post-core" data-image-nature="editorial-illustration">
+  <img src="../../assets/notes/path-post.svg" width="1280" height="720" alt="交付风险：从母版到客户回执与剪辑、调色与声音的对照示意图。">
+  <figcaption>对照<a href="https://tvcn.org/article/path-post/">剪辑、调色与声音</a>：看“整理、组装、粗剪、声音、调色、QC 和交付七道门按顺序推进”，再回本页核“交付不是按导出键，是把唯一母版、平台规格、派生版本和客户回执串成一条可追踪的链”；两处对不上就回到原始记录。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span><span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
+</figure>
 <!-- DIAGRAM_END -->
 
 <h2 id="section-2">先看结论</h2>
@@ -76,12 +81,12 @@
 <tbody>
 <tr>
 <td>核心用途</td>
-<td>摘要与现场说明：一条 8 分钟短片要交 4 个版本：横版母版、竖版 60 秒、…</td>
+<td>摘要与现场说明：一条 8 分钟短片要交 4 个版本：横版母版、竖版 60 秒、平台 4K、客户内部 1080p</td>
 <td>这套流程适用于有平台、有客户、有多版本交付的项目；不替代合同里的验收条款，也不替代平台审核。客户坚持“先发再看”，可以发低分辨率审片版，但要明确它不是交付版，且带时间码和水印</td>
 </tr>
 <tr>
 <td>现场条件</td>
-<td>现场做法：锁母版：给唯一通过 QC 的版本打 tag，写清日期、…</td>
+<td>现场做法：锁母版：给唯一通过 QC 的版本打 tag，写清日期、分辨率、色域、响度和文件名</td>
 <td>现场条件变化时结论可能失效</td>
 </tr>
 <tr>
@@ -99,38 +104,44 @@
 <ol><li>锁母版：给唯一通过 QC 的版本打 tag，写清日期、分辨率、色域、响度和文件名；其他版本标“派生”。</li><li>做一张规格表：平台、客户、内部各一行，列分辨率、帧率、码率、色域、安全区、响度、字幕格式。</li><li>从母版派生，不从旧工程导出；每个派生文件带版本、语言、平台、日期，例如 `film_v1_zh_4k_20261126.mp4`。</li><li>交付包附清单：文件、对应规格、校验值、观看链接和有效期；清单本身也要版本号。</li><li>回执写范围：请客户逐项回复“内容/尺寸/字幕/音乐/署名”确认或修改，不用一个“OK”代替。</li></ol>
 
 <h2 id="section-5">完整例子</h2>
-<p>条件：交付不是按导出键</p>
+<p>条件：TVCN 编写的演练，不是客户案例或实测。1 个唯一母版（tag + 日期 + 分辨率 + 色域 + 响度）、3 行规格表（平台/客户/内部）、3 个派生版本、1 份交付清单与版本号。</p>
 <div class="table-scroll"><table class="data-table">
 <thead>
 <tr>
 <th scope="col">步骤</th>
-<th scope="col">操作</th>
+<th scope="col">输入与动作</th>
 <th scope="col">可观察结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>锁母版：给唯一通过 QC 的版本打 tag，写清日期、分辨率、色域、响度和文件名；其他版本标“派生”</td>
-<td>母版不唯一： 时间线上还有 <code>final_v4</code></td>
+<td>给通过 QC 的 1 个版本打 tag，写清日期、分辨率、色域、响度与文件名</td>
+<td>时间线上只剩 1 个母版 tag，0 个 <code>final_v4</code> 悬空</td>
 </tr>
 <tr>
 <td>2</td>
-<td>做一张规格表：平台、客户、内部各一行，列分辨率、帧率、码率、色域、安全区、响度、字幕格式</td>
-<td>规格只写在聊天里： 分辨率、码率、安全区、响度没有一张表</td>
+<td>做 3 行规格表：平台、客户、内部各 1 行，列 7 项参数</td>
+<td>3 行规格齐全，分辨率、码率、安全区、响度 4 项不再是聊天记录</td>
 </tr>
 <tr>
 <td>3</td>
-<td>从母版派生，不从旧工程导出；每个派生文件带版本、语言、平台、日期，例如 <code>film_v1_zh_4k_20261126.mp4</code></td>
-<td>回执没有范围： 客户说“收到/OK”</td>
+<td>从母版派生 3 个版本，每个带版本、语言、平台、日期 4 项</td>
+<td>3 个派生文件各能追溯到同 1 个母版 tag</td>
 </tr>
 <tr>
 <td>4</td>
-<td>交付包附清单：文件、对应规格、校验值、观看链接和有效期；清单本身也要版本号</td>
-<td>只有一个母版 tag，其他文件都能追溯到它。</td>
+<td>交付包附 1 份清单：文件、规格、校验值、观看链接、有效期，清单本身带版本号</td>
+<td>客户按 1 份清单核对 3 个派生文件，0 处靠口述</td>
+</tr>
+<tr>
+<td>5</td>
+<td>收 1 份带范围的回执：版本数、平台数、有效期 3 项逐条确认</td>
+<td>回执写明 3 个版本与 3 个平台，0 个只写「收到/OK」</td>
 </tr>
 </tbody>
 </table></div>
+<p>失败对照：第 3 步若从旧工程 <code>final_v4</code> 导出 3 个版本，它们与母版 tag 0 处可追溯；退回第 1 步只留 1 个母版，重新派生 3 个文件并重做 1 份清单。</p>
 <h2 id="section-6">决策表</h2>
 <div class="table-scroll"><table class="data-table">
 <thead>
@@ -192,6 +203,7 @@
 <aside class="article-sources" data-source-kind="sourced">
 <div class="article-credit-head"><p class="eyebrow">来源 / Sources</p><span class="mono">公开来源与现场复核</span></div>
 <p class="source-types">本页把现场判断和公开资料分开；没有外部来源时只写经验边界。</p>
+<p>上游读 <a href="https://context.tvcn.org/article/data-security/">素材安全：客户隐私与泄露</a>，下游读 <a href="https://post.tvcn.org/article/deep-master-delivery/">母版交付：Master、QC、平台</a>，横向读 <a href="https://tvcn.org/article/deep-budget-control/">预算控制：报价、预留与超支</a>。</p>
 <h2 id="section-11">参考与延伸阅读</h2>
 <ul>
 <li>[S28] <a href="https://partnerhelp.netflixstudios.com/">Netflix 制作与交付帮助：Netflix 制作与交付帮助</a> — 2026-11-26 访问。用于核对“判断”一节的术语、方法或规则；不核对本页由经验得出的数字、型号与现场结论，也不替代测试或合同。</li>
@@ -199,9 +211,9 @@
 </ul></aside>
 <div class="related"><h2 id="section-12">相关内容</h2><ul><li><a href="../../article/method-client-revision/">客户反复改</a></li><li><a href="../../article/method-deadline/">时间不够</a></li><li><a href="https://post.tvcn.org/article/deep-master-delivery/">母版交付：Master、QC、平台</a></li></ul></div>
 </div><nav class="article-pager" aria-label="上一篇下一篇">
-    <a href="../../article/deep-budget-control/">← 上一篇</a>
+    <a href="../../article/deep-client-career/">← 上一篇</a>
     <button type="button" class="copy-link" data-copy-link>复制页面链接</button>
-    <span class="pager-empty">下一篇 →</span>
+    <a href="../../article/deep-first-film/">下一篇 →</a>
   </nav>
 </main>
 <footer class="static-footer">

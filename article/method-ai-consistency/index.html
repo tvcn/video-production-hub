@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f1eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d100f" media="(prefers-color-scheme: dark)">
-<title>AI 角色漂 · TVCN</title>
+<title>AI 角色与镜头一致性 · TVCN</title>
 <meta name="description" content="先锁定角色、场景、道具、光线与镜头参考，再用同条件回归检查；每次只改一个变量，漂移就退回对应参考层。">
 
 <meta name="author" content="TVCN 编辑部">
@@ -19,19 +19,19 @@
 <link rel="alternate" hreflang="x-default" href="https://tvcn.org/article/method-ai-consistency/">
 <meta property="og:site_name" content="TVCN">
 <meta property="og:type" content="article">
-<meta property="og:title" content="AI 角色漂 · TVCN">
+<meta property="og:title" content="AI 角色与镜头一致性 · TVCN">
 <meta property="og:description" content="先锁定角色、场景、道具、光线与镜头参考，再用同条件回归检查；每次只改一个变量，漂移就退回对应参考层。">
 <meta property="og:url" content="https://tvcn.org/article/method-ai-consistency/">
 <meta property="og:image" content="https://tvcn.org/assets/og-cover.png">
-<meta property="og:image:alt" content="AI 角色漂">
+<meta property="og:image:alt" content="AI 角色与镜头一致性">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI 角色漂 · TVCN">
+<meta name="twitter:title" content="AI 角色与镜头一致性 · TVCN">
 <meta name="twitter:description" content="先锁定角色、场景、道具、光线与镜头参考，再用同条件回归检查；每次只改一个变量，漂移就退回对应参考层。">
 <meta name="twitter:image" content="https://tvcn.org/assets/og-cover.png">
-<meta name="twitter:image:alt" content="AI 角色漂">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"AI 角色漂","description":"先锁定角色、场景、道具、光线与镜头参考，再用同条件回归检查；每次只改一个变量，漂移就退回对应参考层。","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"zh-CN","url":"https://tvcn.org/article/method-ai-consistency/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"AI 角色漂","author":{"@type":"Organization","name":"TVCN 编辑部","url":"https://tvcn.org/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/article/method-ai-consistency/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/"},{"@type":"ListItem","position":2,"name":"AI 角色漂","item":"https://tvcn.org/article/method-ai-consistency/"}]}]}</script>
+<meta name="twitter:image:alt" content="AI 角色与镜头一致性">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"AI 角色与镜头一致性","description":"先锁定角色、场景、道具、光线与镜头参考，再用同条件回归检查；每次只改一个变量，漂移就退回对应参考层。","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"zh-CN","url":"https://tvcn.org/article/method-ai-consistency/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"AI 角色与镜头一致性","author":{"@type":"Organization","name":"TVCN 编辑部","url":"https://tvcn.org/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/article/method-ai-consistency/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/"},{"@type":"ListItem","position":2,"name":"AI 角色与镜头一致性","item":"https://tvcn.org/article/method-ai-consistency/"}]}]}</script>
 <link rel="stylesheet" href="../../assets/article.css?v=20261127">
 <script>try{var t=localStorage.getItem('tvcn.theme')||'auto';var d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='auto'?(d?'dark':'light'):t;document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){}</script>
 </head>
@@ -59,7 +59,7 @@
 <h2 id="section-1">图解</h2>
 <figure class="article-diagram" data-media-id="method-ai-consistency-core" data-image-nature="editorial-illustration">
   <img src="../../assets/notes/method-ai-consistency.svg" width="1280" height="720" alt="五层参考锁定后一次只改一层：角色、场景、道具、光线和镜头都有基准，输出才可比；对照失败先退回对应参考层；通过项保留，一次只修一层。">
-  <figcaption>先看上方三张卡片如何沿路径推进，再看下方检查门与最后一行验收；任一门未过，先修对应环节。图中为 TVCN 原创教学示意，不是实拍或产品实测。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span><span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
+  <figcaption>五层参考先锁定，再确认这次只改了一层；对照失败就退回对应参考层，不要同时改角色、场景和光。图中为 TVCN 原创教学示意，不是实拍或产品实测。 <span class="fig-nature">编辑示意图，不是本页实测照片。</span><span class="media-credit">TVCN 原创图解 · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
 </figure>
 <!-- DIAGRAM_END -->
 
@@ -327,11 +327,12 @@
 <aside class="article-sources" data-source-kind="experience">
 <div class="article-credit-head"><p class="eyebrow">经验说明 / Experience note</p><span class="mono">无外部引用</span></div>
 <p class="source-types">本页把现场判断和公开资料分开；没有外部来源时只写经验边界。</p>
+<p>上游读 <a href="https://story.tvcn.org/article/shot-sheet/">镜头表：镜号、景别、动作、时长</a>，下游读 <a href="https://tools.tvcn.org/article/deep-camera-lens-kit/">机身与镜头：一机三镜的现实组合</a>，横向读 <a href="https://tvcn.org/article/method-no-coverage/">镜头不够剪</a>。</p>
 <h2 id="section-11">经验说明</h2>
 <p>本页为原创虚构教学方法，没有引用外部研究或产品测试，也没有真实客户项目。参考锁定、三镜回归和单变量记录是工作流程建议；不同模型、版本、参考图质量与人工修补流程会改变结果，必须以本项目的实际输出复核。</p></aside>
 <div class="related"><a href="/article/method-ai-rights/">AI 版权不清 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="/article/method-ai-uncanny/">AI 画面假 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="https://context.tvcn.org/article/16mm/">16mm：电影从影院走到教室 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a></div>
 </div><nav class="article-pager" aria-label="上一篇下一篇">
-    <a href="../../article/method-ai-uncanny/">← 上一篇</a>
+    <a href="../../article/method-actor-stiff/">← 上一篇</a>
     <button type="button" class="copy-link" data-copy-link>复制页面链接</button>
     <a href="../../article/method-ai-rights/">下一篇 →</a>
   </nav>

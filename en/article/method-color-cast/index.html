@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f1eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d100f" media="(prefers-color-scheme: dark)">
-<title>The Color Is Off · TVCN</title>
+<title>Colour Cast and Adjacent-Shot Matching · TVCN</title>
 <meta name="description" content="Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.">
 
 <meta name="author" content="TVCN Editorial">
@@ -19,19 +19,19 @@
 <link rel="alternate" hreflang="x-default" href="https://tvcn.org/article/method-color-cast/">
 <meta property="og:site_name" content="TVCN">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The Color Is Off · TVCN">
+<meta property="og:title" content="Colour Cast and Adjacent-Shot Matching · TVCN">
 <meta property="og:description" content="Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.">
 <meta property="og:url" content="https://tvcn.org/en/article/method-color-cast/">
 <meta property="og:image" content="https://tvcn.org/assets/og-cover.png">
-<meta property="og:image:alt" content="The Color Is Off">
+<meta property="og:image:alt" content="Colour Cast and Adjacent-Shot Matching">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Color Is Off · TVCN">
+<meta name="twitter:title" content="Colour Cast and Adjacent-Shot Matching · TVCN">
 <meta name="twitter:description" content="Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.">
 <meta name="twitter:image" content="https://tvcn.org/assets/og-cover.png">
-<meta name="twitter:image:alt" content="The Color Is Off">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"The Color Is Off","description":"Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"en","url":"https://tvcn.org/en/article/method-color-cast/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"The Color Is Off","author":{"@type":"Organization","name":"TVCN Editorial","url":"https://tvcn.org/en/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/en/article/method-color-cast/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/en/"},{"@type":"ListItem","position":2,"name":"The Color Is Off","item":"https://tvcn.org/en/article/method-color-cast/"}]}]}</script>
+<meta name="twitter:image:alt" content="Colour Cast and Adjacent-Shot Matching">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","name":"Colour Cast and Adjacent-Shot Matching","description":"Match white balance, light sources and the monitoring chain first, then compare a gray card and adjacent shots; a LUT is a defined transform, not a repair tool.","image":["https://tvcn.org/assets/og-cover.png"],"inLanguage":"en","url":"https://tvcn.org/en/article/method-color-cast/","publisher":{"@type":"Organization","name":"TVCN","logo":{"@type":"ImageObject","url":"https://tvcn.org/assets/icon-512.png"}},"headline":"Colour Cast and Adjacent-Shot Matching","author":{"@type":"Organization","name":"TVCN Editorial","url":"https://tvcn.org/en/about/#desk-main"},"mainEntityOfPage":"https://tvcn.org/en/article/method-color-cast/","datePublished":"2026-11-20","dateModified":"2026-11-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TVCN","item":"https://tvcn.org/en/"},{"@type":"ListItem","position":2,"name":"Colour Cast and Adjacent-Shot Matching","item":"https://tvcn.org/en/article/method-color-cast/"}]}]}</script>
 <link rel="stylesheet" href="../../../assets/article.css?v=20261127">
 <script>try{var t=localStorage.getItem('tvcn.theme')||'auto';var d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='auto'?(d?'dark':'light'):t;document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){}</script>
 </head>
@@ -59,7 +59,7 @@
 <h2 id="section-1">Diagram</h2>
 <figure class="article-diagram" data-media-id="method-color-cast-core" data-image-nature="editorial-illustration">
   <img src="../../../assets/notes/method-color-cast-en.svg" width="1280" height="720" alt="Find the source before grading: Check white balance, light, grey card, monitoring and adjacent shots in order; Return to the layer that caused the cast; match only after fixing the fault.">
-  <figcaption>Read the three cards as one path, then check the gates and the closing acceptance line. If any gate fails, repair that stage before moving on. This is an original TVCN teaching diagram, not footage or product testing. <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span><span class="media-credit">Original TVCN diagram · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
+  <figcaption>Trace a colour cast through white balance, light source, grey card, monitoring and adjacent shots in that order. Repair the layer that caused it and leave shot-to-shot matching until last. This is an original TVCN teaching diagram, not footage or product testing. <span class="fig-nature">Editorial illustration, not a test photograph from this page.</span><span class="media-credit">Original TVCN diagram · CC BY-SA 4.0 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA-4.0</a></span></figcaption>
 </figure>
 <!-- DIAGRAM_END -->
 
@@ -126,7 +126,7 @@
 </ol>
 <p>Make capture and monitoring speak the same colour language before comparing pictures; otherwise a display difference is mistaken for a capture cast.</p>
 <h2 id="section-5">Worked example: two adjacent indoor shots</h2>
-<p>Conditions: an original fictional interview with “Mr Zhou” in a gray sweater. A soft key comes from the left, a practical lamp is warm on the right and window light is cool. Shot A turns the lamp off; shot B keeps it on. Camera and Log stay the same, with the gray card at face height. All settings are teaching values.</p>
+<p>Conditions: an original fictional interview with "Mr Zhou" in a gray sweater. A soft key comes from the left, a practical lamp is warm on the right and window light is cool. Shot A turns the lamp off; shot B keeps it on. Camera and Log stay the same, with the gray card at face height. All settings are teaching values.</p>
 <div class="table-scroll"><table class="data-table">
 <thead>
 <tr>
@@ -320,13 +320,14 @@
 <aside class="article-sources" data-source-kind="experience">
 <div class="article-credit-head"><p class="eyebrow">经验说明 / Experience note</p><span class="mono">No external citation</span></div>
 <p class="source-types">This page separates field judgement from public references; where there is no external source, it states the field limits.</p>
+<p>Read <a href="https://story.tvcn.org/en/article/shot-sheet/">Shot Sheet: Number, Framing, Action, Duration</a> upstream, <a href="https://tools.tvcn.org/en/article/zoom-lens/">Zoom Lens: Convenience Has a Cost</a> downstream and <a href="https://tvcn.org/en/article/method-no-coverage/">You Have No Coverage</a> sideways.</p>
 <h2 id="section-11">Experience note</h2>
 <p>This is an original fictional teaching workflow with no real-client footage, display calibration, LUT test or audience colour research. The sequence organises capture and post records. Cameras, Logs, colour spaces, sources and displays change the required operation and result.</p></aside>
 <div class="related"><a href="../../../en/article/method-continuity-break/">Continuity Broke <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="../../../en/article/method-crew-conflict/">The Crew Is Fighting <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a><a href="https://context.tvcn.org/en/article/16mm/">16mm: Cinema Left the Theater <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a></div>
 </div><nav class="article-pager" aria-label="Article navigation">
-    <a href="../../../en/article/method-overexposed/">← Previous</a>
+    <a href="../../../en/article/method-client-revision/">← Previous</a>
     <button type="button" class="copy-link" data-copy-link>Copy link</button>
-    <a href="../../../en/article/method-audio-hiss/">Next →</a>
+    <a href="../../../en/article/method-continuity-break/">Next →</a>
   </nav>
 </main>
 <footer class="static-footer">
